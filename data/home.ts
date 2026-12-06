@@ -31,7 +31,7 @@ export const trustStrip = {
 
 export const heroCapabilityStrip = {
   ariaLabel: "Core capabilities",
-  points: ["SaaS & CRM Development", "Mobile & Web Apps", "AI Agents", "Business Automation"],
+  points: [],
 } as const;
 
 export const servicesOverviewSection = {

@@ -7,14 +7,6 @@ export type PortfolioPreview = {
   visual: "dashboard" | "booking" | "chat";
 };
 
-export const portfolioPreviewSection = {
-  eyebrow: "Selected Work",
-  title: "Recent systems built for business performance.",
-  highlight: "business performance",
-  description: "A look at how strategy turns into practical, measurable delivery.",
-  ctaLabel: "View Our Work",
-} as const;
-
 export const portfolioPreviews: PortfolioPreview[] = [
   {
     name: "Operations Dashboard",

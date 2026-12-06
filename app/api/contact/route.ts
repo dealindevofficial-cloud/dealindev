@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Project details are too long." }, { status: 400 });
   }
 
-  const to = process.env.CONTACT_TO_EMAIL?.trim() || "dealindevofficial@gmail.com";
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || "masood@dealindev.cc";
   const from =
     process.env.RESEND_FROM?.trim() || "Deal in Dev <onboarding@resend.dev>";
 

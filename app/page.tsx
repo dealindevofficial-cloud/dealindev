@@ -3,7 +3,6 @@ import {
   AiSolutionsSection,
   FinalCtaSection,
   HeroSection,
-  PortfolioPreviewSection,
   ProcessSection,
   ServicesOverviewSection,
   TestimonialsSection,
@@ -51,7 +50,6 @@ export default function Home() {
       <ServicesOverviewSection />
       <WhyDealInDevSection />
       <ProcessSection />
-      <PortfolioPreviewSection />
       <AiSolutionsSection />
       <TestimonialsSection />
       <FinalCtaSection />

@@ -3,7 +3,7 @@ export const siteBrand = {
   name: "Deal in Dev",
   legalName: "Deal in Dev",
   url: "https://dealindev.com",
-  email: "dealindevofficial@gmail.com",
+  email: "masood@dealindev.cc",
   /** Short positioning blurb (footer, meta fallbacks) */
   tagline: "SaaS platforms, CRMs, apps and AI that help US businesses move faster and work smarter.",
   defaultTitle: "Deal in Dev | SaaS, CRM, App & AI Automation Development",

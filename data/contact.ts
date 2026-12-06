@@ -23,9 +23,9 @@ export const contactServiceOptions = [
 export const contactInfoBlocks = [
   {
     title: "Email",
-    detail: "dealindevofficial@gmail.com",
+    detail: "masood@dealindev.cc",
     helper: "Best for project scope and delivery questions.",
-    href: "mailto:dealindevofficial@gmail.com",
+    href: "mailto:masood@dealindev.cc",
   },
   {
     title: "Response time",

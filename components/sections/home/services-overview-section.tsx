@@ -17,7 +17,7 @@ export function ServicesOverviewSection() {
       <div className="mt-16 grid gap-6 md:grid-cols-3">
         {servicePillars.map((pillar, index) => (
           <Reveal key={pillar.title} delay={index * 0.08} className="h-full">
-            <Card interactive featured={index === 2} className="group flex h-full flex-col">
+            <Card interactive featured={pillar.icon === "ai"} className="group flex h-full flex-col">
               <ServiceIcon name={pillar.icon} />
               <h3 className="mt-7 text-xl text-foreground">{pillar.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground-muted">{pillar.homeOverview.description}</p>

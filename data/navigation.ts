@@ -22,9 +22,9 @@ export const footerLinkGroups: FooterLinkGroup[] = [
   {
     title: "Services",
     links: [
+      { label: "AI Agents & Automation", href: routes.aiSolutions },
       { label: "SaaS & CRM Development", href: `${routes.services}#website-development` },
       { label: "App Development", href: `${routes.services}#app-development` },
-      { label: "AI Agents & Automation", href: routes.aiSolutions },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     links: [
       { label: "Book a Strategy Call", href: routes.contact },
       { label: "Start a Project", href: routes.contact },
-      { label: "Email Us", href: "mailto:dealindevofficial@gmail.com" },
+      { label: "Email Us", href: "mailto:masood@dealindev.cc" },
     ],
   },
 ];

@@ -28,6 +28,28 @@ export type ServiceProcessStep = {
 
 export const servicePillars: ServicePillar[] = [
   {
+    slug: "ai-automation",
+    icon: "ai",
+    title: "AI Agents & Automation",
+    summary:
+      "Practical AI chatbots, voice agents and automations designed around your real workflows, not novelty demos.",
+    outcomes: [
+      "Hours of repetitive work removed every week",
+      "Consistent, instant responses across support and sales",
+      "Scale your operations without immediate hiring pressure",
+    ],
+    deliverables: [
+      "Automation opportunity audit and ROI mapping",
+      "AI agents, chatbots and workflow orchestration",
+      "Monitoring, safeguards and continuous optimization",
+    ],
+    homeOverview: {
+      description: "AI agents and automations that handle repetitive work and keep your processes moving 24/7.",
+      outcomeLine: "Less busywork, more capacity to grow.",
+      highlights: ["AI chatbots", "Voice agents", "Workflow automation"],
+    },
+  },
+  {
     slug: "website-development",
     icon: "web",
     title: "End-to-End SaaS & CRM Development",
@@ -69,28 +91,6 @@ export const servicePillars: ServicePillar[] = [
       description: "Custom web and mobile apps that streamline operations and replace spreadsheets and manual work.",
       outcomeLine: "Faster delivery and a more productive team.",
       highlights: ["Internal tools", "Client portals", "Dashboards"],
-    },
-  },
-  {
-    slug: "ai-automation",
-    icon: "ai",
-    title: "AI Agents & Automation",
-    summary:
-      "Practical AI chatbots, voice agents and automations designed around your real workflows, not novelty demos.",
-    outcomes: [
-      "Hours of repetitive work removed every week",
-      "Consistent, instant responses across support and sales",
-      "Scale your operations without immediate hiring pressure",
-    ],
-    deliverables: [
-      "Automation opportunity audit and ROI mapping",
-      "AI agents, chatbots and workflow orchestration",
-      "Monitoring, safeguards and continuous optimization",
-    ],
-    homeOverview: {
-      description: "AI agents and automations that handle repetitive work and keep your processes moving 24/7.",
-      outcomeLine: "Less busywork, more capacity to grow.",
-      highlights: ["AI chatbots", "Voice agents", "Workflow automation"],
     },
   },
 ];
