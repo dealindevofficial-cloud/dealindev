@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/p/offe-market-k7q3", destination: "/proposals/offe-market-k7q3.html" },
       { source: "/p/snag-sublets-m4x8", destination: "/proposals/snag-sublets-m4x8.html" },
+      { source: "/p/bites-food-r2v9", destination: "/proposals/bites-food-r2v9.html" },
     ];
   },
   async headers() {

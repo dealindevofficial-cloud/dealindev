@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bites: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for Bites, based on what diners say publicly.">
+<meta property="og:title" content="Bites: a proposal from DealinDev">
+<meta property="og:description" content="Making every order land, as you scale past 100,000 restaurants.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#1f9d55;--accent-ink:#146c3a;--accent-soft:#e8f6ee;--hl:#ffd84d;--hl-soft:#fff7d1;--ink:#17191c;--mute:#53585f;--line:#e6e8eb;--bg:#f5f6f7;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a5300;--amberbg:#fff4dc;--green:#146c3a;--greenbg:#e8f6ee;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c6cacf}
+.btn.pri{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.pri:hover{background:#0f5a30}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%;border-radius:12px;padding:12px}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:880px}
+h1 mark{background:linear-gradient(transparent 62%,var(--hl) 62%);color:inherit;padding:0 2px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--ink);background:var(--hl-soft);border:1px solid #f3e19a;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+blockquote+blockquote{margin-top:12px}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin:6px 6px 0 0}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#33363b}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #c9cdd2;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.apptag{display:block;width:fit-content;max-width:100%;font-size:.8rem;font-weight:600;color:var(--red);background:var(--redbg);border-radius:10px;padding:6px 10px;margin-bottom:18px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#c9cdd2}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.fric{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--red);background:var(--redbg);border-radius:10px;padding:6px 9px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:64px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--red)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600;background:var(--hl-soft);border-radius:12px;padding:14px 18px}
+/* demo */
+.demo-grid{display:grid;grid-template-columns:minmax(0,380px) 260px;gap:28px;justify-content:center;align-items:start}
+@media(max-width:720px){.demo-grid{grid-template-columns:minmax(0,380px)}}
+.phone{position:relative;width:100%;max-width:380px;height:720px;background:#fff;border:10px solid #17191c;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column;margin:0 auto}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e2e4e7}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.tabs{flex:none;display:flex;gap:4px;padding:10px 14px 0}
+.tabs button{flex:1;border:0;background:var(--bg);font:inherit;font-weight:600;font-size:.88rem;padding:9px;border-radius:12px;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--accent-ink);color:#fff}
+.screen{flex:1;overflow-y:auto;padding:12px 14px 20px}
+.screen[hidden]{display:none}
+.ocard{border:1px solid var(--line);border-radius:14px;padding:12px}
+.ocard .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ocard b{font-size:.95rem}
+.muted{font-size:.8rem;color:var(--mute)}
+.pill{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--bg);color:var(--mute)}
+.pill.g{background:var(--greenbg);color:var(--green)}.pill.a{background:var(--amberbg);color:var(--amber)}.pill.r{background:var(--redbg);color:var(--red)}
+.vt{list-style:none;margin:12px 0 0;padding:0}
+.vt li{position:relative;padding:0 0 12px 28px;font-size:.86rem;color:#8b9097}
+.vt li:before{content:"";position:absolute;left:5px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #cfd3d8;background:#fff}
+.vt li:not(:last-child):after{content:"";position:absolute;left:11px;top:20px;bottom:0;width:2px;background:#e3e6e9}
+.vt li.done{color:var(--ink)}.vt li.done:before{background:var(--accent);border-color:var(--accent)}.vt li.done:after{background:var(--accent)}
+.vt li.cur{color:var(--ink);font-weight:700}.vt li.cur:before{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.vt li.warn{color:var(--amber);font-weight:700}.vt li.warn:before{border-color:#e0a000;background:var(--amberbg)}
+.vt li.bad{color:var(--red);font-weight:700}.vt li.bad:before{border-color:var(--red);background:var(--redbg)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #e0a000;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-left:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cd{font-variant-numeric:tabular-nums;font-weight:700}
+.sims{display:grid;gap:8px;margin-top:12px}
+.choice{display:grid;gap:8px;margin-top:10px}
+.msg{background:var(--redbg);color:#7a1a12;border-radius:12px;padding:12px;font-size:.86rem;margin-top:10px}
+.ok{background:var(--greenbg);color:var(--green);border-radius:12px;padding:12px;font-size:.88rem;font-weight:600;margin-top:10px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.85rem;font-weight:600;padding:8px 12px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-checked=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.promise{display:flex;gap:8px;align-items:center;font-size:.8rem;background:var(--hl-soft);border-radius:10px;padding:8px 10px;margin:10px 0}
+.photo{font-size:.8rem;color:var(--mute);margin:6px 0 10px}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#17191c;color:#fff;font-size:.85rem;padding:8px 16px;border-radius:99px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.ops{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;position:sticky;top:80px}
+.ops h3{margin:0 0 4px;font-size:1rem}
+.ctr{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}
+.ctr b{font-size:1.5rem;font-variant-numeric:tabular-nums;transition:color .3s}
+.ctr b.bump{color:var(--accent)}
+.caption{font-size:.78rem;color:var(--mute);margin-top:12px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),var(--hl))}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),var(--hl))}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#12261b;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#cfe3d7;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:var(--hl);border-color:var(--hl);color:#17191c}.cta .btn.pri:hover{background:#ffcd1a}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#cfe3d7}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=Bites%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Bites: making every order land, as you scale past <mark>100,000 restaurants</mark></h1>
+<p class="sub">A short proposal from DealinDev, based on what diners say publicly.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What diners say</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What diners are saying</h2>
+<p class="lead">Taken word for word from public App Store and Google Play reviews. Reviewer names removed. These are a handful of reviews, not the whole picture: Bites holds 4.79 from 1,367 ratings on the App Store and 4.5 from 239 on Google Play.</p>
+
+<div class="group"><span class="gtag">Orders that do not reach the kitchen</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"the restaurants never get the order when you call them."</blockquote><figcaption class="src">App Store, Nov 2026, v1.3.190</figcaption></figure>
+<figure class="card"><blockquote>"First my driver tells me that the papa John's never received my order. So I call the restaurant and talk to the manager. Yep, he also claims the order never came in."</blockquote><figcaption class="src">App Store, Oct 2026, v1.3.187</figcaption></figure>
+<figure class="card"><blockquote>"I got 4 fries and no burgers!!!!"</blockquote><span class="src">App Store, Oct 2026, v1.3.188</span><blockquote style="margin-top:14px">"Got the wrong food I ordered Mexican and got dumplings"</blockquote><span class="src">App Store, Sep 2026, v1.3.185</span></figure>
+</div></div>
+
+<div class="group"><span class="gtag">Late, cold, and no one answering</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"My food was finally delivered at 8:00 PM, cold and with items missing from my order."</blockquote><blockquote>"When I contacted Bites customer service, they initially told me the driver was on the way and then stopped responding entirely."</blockquote><figcaption class="src">App Store, Nov 2026, v1.3.190</figcaption></figure>
+<figure class="card"><blockquote>"Too bad Bites support doesn't take care of missing orders."</blockquote><figcaption class="src">App Store, Aug 2026, v1.3.182</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">App stability and checkout</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"I have yet to successfully load the homepage."</blockquote><blockquote>"If I switch between the Bites app and anything else on my phone, the app completely freezes."</blockquote><blockquote>"It claims to accept Apple Pay, but I have never successfully processed a payment through the wallet."</blockquote><figcaption class="src">App Store, Nov 2026, v1.3.190</figcaption></figure>
+<figure class="card"><blockquote>"tried to edit an item to add special instructions and it crash the app."</blockquote><figcaption class="src">App Store, Jun 2026, v1.3.168</figcaption></figure>
+<figure class="card"><blockquote>"Very under-developed app and my driver showed up 40 minutes after the estimated delivery time"</blockquote><figcaption class="src">Google Play, Nov 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">Older, but worth fixing</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"After I enter my cell number I don't get any OTP code for enter."</blockquote><figcaption class="src">App Store, Aug 2025, v1.3.16</figcaption></figure>
+</div></div>
+
+<div class="note">To be fair: building direct ordering through restaurant websites and point of sale systems is hard, and growing from the Bay Area to 100,000+ restaurants in a month will stress any integration layer. The latest build (1.3.193, Dec 11) is moving fast. These are the places where a little extra engineering goes a long way.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How an order works today</h2>
+<span class="flowlabel">Based on public reviews and press, not on Bites' internal data.</span>
+<span class="apptag">In the app itself: Home page, app switching and Apple Pay issues reported on 1.3.190</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Diner places an order in the app or in ChatGPT</span></li>
+<li><span class="n">2</span><span class="t">Bites sends it to the restaurant's website or POS</span><span class="fric">Reviews describe restaurants that never saw the order</span></li>
+<li><span class="n">3</span><span class="t">Restaurant prepares it</span><span class="fric">Wrong or missing items</span></li>
+<li><span class="n">4</span><span class="t">A driver picks it up (via the restaurant's delivery partner)</span></li>
+<li><span class="n">5</span><span class="t">Diner receives it</span><span class="fric">Late and cold, support goes quiet</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<p class="lead">Extra senior hands on reliability, so your lean team keeps shipping features while quality scales with 100,000+ restaurants.</p>
+<div class="grid g3">
+<div class="card fix"><h3>Order integrity</h3>
+<p class="pf p"><b>Problem</b> Some orders never reach the restaurant, and nobody knows until the diner calls.</p>
+<p class="pf f"><b>Fix</b> A confirmation handshake with each restaurant integration, an order-health monitor that flags any order not acknowledged within a set time (default 3 minutes), an automatic fallback (phone call or SMS to the restaurant), and automatic credit or refund rules when the fallback fails, plus a "restaurant not accepting orders right now" check before an order can be placed.</p></div>
+<div class="card fix"><h3>App stability and checkout</h3>
+<p class="pf p"><b>Problem</b> Diners report freezes, crashes, a slow home page and Apple Pay that does not go through.</p>
+<p class="pf f"><b>Fix</b> Crash and freeze triage on iOS and Android, restoring the cart and checkout state after the app returns from the background, faster home page loading, working Apple Pay and saved cards, and sign-in code delivery with a backup route (second SMS route and email link).</p></div>
+<div class="card fix"><h3>Support that closes the loop</h3>
+<p class="pf p"><b>Problem</b> When food is late, wrong or missing, diners say support goes quiet.</p>
+<p class="pf f"><b>Fix</b> An in-app "Report a problem" flow tied to the live order (photo upload, one tap reasons: missing item, wrong food, late, never arrived), an instant credit for clear cases, and a live order timeline so diners never wonder what is happening.</p></div>
+</div>
+<p class="closing">We would work as an embedded team next to yours: no new headcount for you, weekly releases, and a regression suite so fast shipping stays safe.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock with sample data. Not Bites' app.</p>
+<div class="demo-grid">
+<div>
+<div class="phone" role="region" aria-label="Interactive demo, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA</div>
+<div class="tabs" role="tablist" aria-label="Demo screens">
+<button role="tab" id="tab-health" aria-selected="true" aria-controls="scr-health">Order health</button>
+<button role="tab" id="tab-report" aria-selected="false" aria-controls="scr-report" tabindex="-1">Report a problem</button>
+</div>
+
+<div class="screen" id="scr-health" role="tabpanel" aria-labelledby="tab-health">
+<div class="ocard">
+<div class="row"><b>Order #1042</b><span class="pill" id="pill" role="status" aria-live="polite">Waiting</span></div>
+<div class="muted">2 burgers and 2 fries, Sample Burger Place</div>
+<ol class="vt" id="vt" aria-label="Order timeline"></ol>
+<div id="extra" aria-live="polite"></div>
+</div>
+<div class="sims">
+<button class="btn pri full" id="simOk" aria-label="Simulate: restaurant confirms the order">Simulate: restaurant confirms</button>
+<button class="btn full" id="simSilent" aria-label="Simulate: restaurant is silent">Simulate: restaurant is silent</button>
+<p style="text-align:center;margin:4px 0 0"><button class="linkbtn" id="reset1" aria-label="Reset order health demo">Reset demo</button></p>
+</div>
+</div>
+
+<div class="screen" id="scr-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+<div class="ocard">
+<div class="row"><b>Order #1038</b><span class="pill g">Delivered</span></div>
+<div class="muted">1 burrito bowl, 1 chips and salsa, Sample Taqueria. Delivered 7:42 PM.</div>
+</div>
+<div id="rp-form">
+<p style="font-weight:700;margin:14px 0 0">What went wrong?</p>
+<div class="chips" role="radiogroup" aria-label="Problem reason" id="reasons">
+<button class="chip" role="radio" aria-checked="false" data-r="missing">Missing item</button>
+<button class="chip" role="radio" aria-checked="false" data-r="wrong">Wrong food</button>
+<button class="chip" role="radio" aria-checked="false" data-r="late">Arrived late</button>
+<button class="chip" role="radio" aria-checked="false" data-r="never">Never arrived</button>
+</div>
+<div id="rp-next" hidden>
+<button class="btn full" id="photoBtn" aria-label="Add a photo, demo only, nothing is uploaded">Add a photo (optional)</button>
+<p class="photo" id="photoTxt">Demo only, nothing is uploaded.</p>
+<button class="btn pri full" id="sendBtn" aria-label="Send problem report">Send</button>
+</div>
+</div>
+<div id="rp-done" hidden aria-live="polite"></div>
+<div class="promise">💬 A person replies within 10 minutes (sample)</div>
+<p style="text-align:center;margin:6px 0 0"><button class="linkbtn" id="reset2" aria-label="Reset report demo">Reset demo</button></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<p class="caption">Mock for illustration. Sample data only.</p>
+</div>
+
+<aside class="ops" aria-label="Ops view, sample counters">
+<h3>Ops view</h3>
+<p class="muted" style="margin:0 0 8px">What your team would see. Sample numbers.</p>
+<div class="ctr"><span>Orders in flight</span><b id="c-flight">24</b></div>
+<div class="ctr"><span>Waiting for confirmation</span><b id="c-wait">2</b></div>
+<div class="ctr"><span>Fallbacks triggered</span><b id="c-fb">0</b></div>
+</aside>
+</div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits a lean team</h2>
+<p class="lead">Your team keeps building features. We take reliability off their plate, one month at a time.</p>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Month 1</span><h3>Orders that always land</h3><p>Confirmation handshake, order-health monitor, restaurant fallback, auto credit rules.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Month 2</span><h3>A smoother app</h3><p>Crash and freeze fixes, cart restore after background, home page speed, Apple Pay and saved cards, sign-in code backup.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Month 3 and on</span><h3>Built for what is next</h3><p>In-app problem reports and live timeline, quality testing for group orders and ChatGPT ordering (and other AI assistants you add), and a regression suite so frequent releases stay clean.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:var(--hl)">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would fit next to your team, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=Bites%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on public reviews and press, checked December 12, 2026.</p>
+</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var STEPS=["Order placed","Sent to restaurant","Restaurant confirmed","Preparing","Driver on the way","Delivered"];
+var BASE={flight:24,wait:2,fb:0};
+var st,run=0,timers=[];
+function later(fn,ms){var r=run;var t=setTimeout(function(){if(r===run)fn()},ms);timers.push(t);return t}
+function clearAll(){run++;timers.forEach(clearTimeout);timers=[]}
+function setCtr(id,v){var el=$(id);if(el.textContent!==String(v)){el.textContent=v;el.classList.add("bump");setTimeout(function(){el.classList.remove("bump")},500)}}
+function counters(){setCtr("c-flight",st.flight);setCtr("c-wait",st.wait);setCtr("c-fb",st.fb)}
+function pill(cls,txt){var p=$("pill");p.className="pill"+(cls?" "+cls:"");p.textContent=txt}
+function renderTL(){
+ var html="";
+ STEPS.forEach(function(s,i){
+  var c=i<st.idx||(i===st.idx&&i===5)?"done":(i===st.idx?"cur":"");
+  if(i===st.idx&&st.mark)c=st.mark;
+  html+='<li class="'+c+'">'+s+(i===st.idx&&st.note?' <span class="muted">'+st.note+'</span>':'')+'</li>';
+  if(i===1&&st.fallback)html+='<li class="'+st.fallback.cls+'">'+st.fallback.txt+'</li>';
+ });
+ $("vt").innerHTML=html;
+}
+function busy(b){$("simOk").disabled=b;$("simSilent").disabled=b}
+function reset1(){
+ clearAll();st={idx:0,mark:null,note:"",fallback:null,flight:BASE.flight+1,wait:BASE.wait,fb:BASE.fb};
+ $("extra").innerHTML="";pill("","Waiting");busy(false);renderTL();counters();
+}
+function advanceTo(end){
+ if(st.idx>=end){if(end===5){pill("g","All good");st.flight=BASE.flight;counters();renderTL()}return}
+ later(function(){
+  st.idx++;st.mark=null;st.note="";
+  if(st.idx===2&&st.wait>BASE.wait){st.wait=BASE.wait;counters()}
+  if(st.idx===5){st.flight=BASE.flight;pill("g","All good")}
+  renderTL();counters();advanceTo(end);
+ },1000);
+}
+$("simOk").onclick=function(){reset1();busy(true);pill("g","All good");advanceTo(5)};
+$("simSilent").onclick=function(){
+ reset1();busy(true);
+ later(function(){
+  st.idx=1;st.wait=BASE.wait+1;counters();
+  var left=180;st.mark="warn";
+  pill("a","Waiting for confirmation");
+  function tick(){
+   var m=Math.floor(left/60),s=("0"+left%60).slice(-2);
+   st.note='<span class="cd">'+m+':'+s+'</span> left (sped up for the demo)';renderTL();
+   if(left<=0){
+    pill("a","No confirmation");st.note="No confirmation";
+    st.fallback={cls:"warn",txt:'Fallback: calling the restaurant<span class="spin" aria-hidden="true"></span>'};
+    st.fb=BASE.fb+1;counters();renderTL();
+    later(function(){
+     st.fallback={cls:"warn",txt:"Fallback: calling the restaurant, waiting for an answer"};renderTL();
+     $("extra").innerHTML='<div class="choice"><button class="btn pri full" id="ansYes">Restaurant answers: order confirmed</button><button class="btn full" id="ansNo">No answer</button></div>';
+     $("ansYes").focus();
+     $("ansYes").onclick=function(){
+      $("extra").innerHTML="";st.fallback={cls:"done",txt:"Fallback: restaurant confirmed by phone"};st.mark=null;st.note="";
+      st.wait=BASE.wait;counters();pill("g","Back on track");renderTL();advanceTo(5);
+     };
+     $("ansNo").onclick=function(){
+      st.fallback={cls:"bad",txt:"Fallback: no answer"};st.mark="bad";st.note="";
+      st.wait=BASE.wait;st.flight=BASE.flight;counters();pill("r","Order at risk");renderTL();
+      $("extra").innerHTML='<div class="msg">Sorry, we could not confirm this order. We refunded you, and here is a 10 percent credit for next time (sample)</div><button class="btn full" id="nearby" style="margin-top:8px">See nearby restaurants</button>';
+      $("nearby").onclick=function(){toast("Demo only")};$("nearby").focus();
+     };
+    },2000);
+    return;
+   }
+   left-=6;later(tick,200);
+  }
+  tick();
+ },700);
+};
+$("reset1").onclick=reset1;
+
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+
+var reason=null,photo=false;
+var chips=[].slice.call(document.querySelectorAll("#reasons .chip"));
+function pick(r){reason=r;chips.forEach(function(c){c.setAttribute("aria-checked",c.dataset.r===r)});$("rp-next").hidden=false}
+chips.forEach(function(c){c.onclick=function(){pick(c.dataset.r)}});
+$("reasons").addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();
+ var i=chips.findIndex(function(c){return c.dataset.r===reason});i=(i+(e.key==="ArrowRight"?1:chips.length-1))%chips.length;if(i<0)i=0;pick(chips[i].dataset.r);chips[i].focus()});
+$("photoBtn").onclick=function(){photo=!photo;$("photoTxt").textContent=photo?"photo_1038.jpg attached (sample, nothing is uploaded)":"Demo only, nothing is uploaded.";this.textContent=photo?"Remove photo":"Add a photo (optional)"};
+var OUT={
+ missing:"Credit of 8 dollars added (sample)",
+ wrong:"Credit of 14 dollars added (sample)",
+ late:"We are checking with the restaurant and driver, update in 5 minutes",
+ never:"Full refund of 23 dollars sent to your card (sample). It shows in 3 to 5 days. We also told the restaurant so it does not happen again."
+};
+$("sendBtn").onclick=function(){
+ $("rp-form").hidden=true;var d=$("rp-done");d.hidden=false;
+ d.innerHTML='<div class="ok">✓ Thanks, we are on it<br><span style="font-weight:400">'+OUT[reason]+'</span></div>';
+};
+function reset2(){reason=null;photo=false;chips.forEach(function(c){c.setAttribute("aria-checked","false")});$("rp-next").hidden=true;$("rp-form").hidden=false;$("rp-done").hidden=true;$("photoTxt").textContent="Demo only, nothing is uploaded.";$("photoBtn").textContent="Add a photo (optional)"}
+$("reset2").onclick=reset2;
+
+var tabs=[$("tab-health"),$("tab-report")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+reset1();
+})();
+</script>
+</body>
+</html>
