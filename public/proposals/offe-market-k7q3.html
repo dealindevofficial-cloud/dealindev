@@ -6,6 +6,9 @@
 <title>Offe Market x Dealindev: a short proposal</title>
 <meta name="description" content="A short proposal from Dealindev for Rachel Gannon and the Offe team: closing the gap between the site and the shelf.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7faf8">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/proposals/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Offe Market x Dealindev: a short proposal">
 <meta property="og:description" content="Closing the gap between the site and the shelf. A short proposal from Dealindev for the Offe team.">
@@ -14,18 +17,21 @@
 <meta name="twitter:title" content="Offe Market x Dealindev: a short proposal">
 <meta name="twitter:description" content="Closing the gap between the site and the shelf. A short proposal from Dealindev for the Offe team.">
 <style>
-:root{--ink:#14171f;--mute:#5b6270;--line:#e6e8ee;--bg:#fafbfc;--card:#fff;--brand:#3b5bdb;--red:#e03131;--redbg:#fff1f1;--green:#2b8a3e;--greenbg:#ebfbee}
+@font-face{font-family:"Plus Jakarta Sans";src:url(/proposals/PlusJakartaSans.ttf) format("truetype");font-weight:200 800;font-display:swap}
+:root{--ink:#04120d;--mute:#42564c;--line:#d7e8de;--bg:#f7faf8;--tint:#ecf6f0;--card:#fff;--brand:#047857;--brand-hover:#065f46;--red:#b42318;--redbg:#fdf0ef;--green:#047857;--greenbg:#ecf6f0;--grad:linear-gradient(135deg,#059669 0%,#34d399 100%);--shadow:0 1px 2px rgb(4 18 13/.04),0 4px 16px -8px rgb(4 18 13/.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
 a{color:var(--brand)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.logo span{color:var(--brand)}
+.logo{display:flex;align-items:center}.logo img{height:40px;width:auto;display:block}
+h1 .hl{background:linear-gradient(135deg,#065f46 0%,#047857 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.step,.stat,.demo{box-shadow:var(--shadow)}
 nav a{color:var(--mute);text-decoration:none;font-size:.9rem;margin-left:18px}nav a:hover{color:var(--ink)}
 @media(max-width:720px){nav{display:none}}
 .hero{padding:72px 0 40px}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;color:var(--brand);background:#edf2ff;padding:4px 10px;border-radius:99px}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;color:var(--brand);background:var(--tint);padding:4px 10px;border-radius:99px}
 h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.03em;margin:16px 0 12px;max-width:820px}
 .sub{font-size:1.15rem;color:var(--mute);margin:0}
 section{padding:56px 0;border-top:1px solid var(--line)}
@@ -35,12 +41,12 @@ h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .quote{position:relative;padding-top:34px}
-.quote:before{content:"\201C";position:absolute;top:2px;left:18px;font-size:3rem;color:#d0d7e2;line-height:1;font-family:Georgia,serif}
+.quote:before{content:"\201C";position:absolute;top:2px;left:18px;font-size:3rem;color:#a7d8bf;line-height:1;font-family:Georgia,serif}
 .quote p{margin:0 0 12px}.quote small{color:var(--mute)}
 .stars{color:#f59f00;letter-spacing:2px}
 .stats{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
 .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}.stat b{font-size:1.1rem}
-.callout{border-left:4px solid var(--brand);background:#edf2ff;padding:18px 20px;border-radius:0 12px 12px 0;font-size:1.05rem}
+.callout{border-left:4px solid var(--brand);background:var(--tint);padding:18px 20px;border-radius:0 12px 12px 0;font-size:1.05rem}
 .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
 .step{flex:1 1 140px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;font-size:.92rem;position:relative}
 .step .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;font-size:1.2rem}
@@ -51,7 +57,7 @@ h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
 .label{font-weight:700;font-size:.85rem;margin:28px 0 10px;text-transform:uppercase;letter-spacing:.06em}
 .label.r{color:var(--red)}.label.g{color:var(--green)}
 @media(max-width:720px){.flow{flex-direction:column}.arrow{transform:rotate(90deg)}.step{flex:auto}}
-.toggle{display:inline-flex;background:#eef0f4;border-radius:99px;padding:4px;margin-bottom:24px}
+.toggle{display:inline-flex;background:var(--tint);border-radius:99px;padding:4px;margin-bottom:24px}
 .toggle button{border:0;background:none;padding:8px 18px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;color:var(--mute)}
 .toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .pane{display:none}.pane.on{display:block}
@@ -60,7 +66,7 @@ h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
 @media(max-width:820px){.sbs{grid-template-columns:1fr}}
 /* demo */
 .demo{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:760px}
-.demo-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:#f8f9fb;flex-wrap:wrap;gap:8px}
+.demo-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--tint);flex-wrap:wrap;gap:8px}
 .tag{background:#fff3bf;color:#7a5a00;font-weight:700;font-size:.75rem;padding:3px 9px;border-radius:99px;letter-spacing:.05em}
 .demo-body{padding:20px}
 .tl{display:flex;justify-content:space-between;position:relative;margin:10px 0 26px}
@@ -74,29 +80,31 @@ h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
 .item{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .thumb{width:52px;height:52px;border-radius:10px;flex:none}
 .item .info{flex:1;min-width:160px}.item .info b{display:block}.item .info small{color:var(--mute)}
-.pill{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:#eef0f4;color:var(--mute)}
-.pill.red{background:var(--redbg);color:var(--red)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.blue{background:#edf2ff;color:var(--brand)}
+.pill{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--tint);color:var(--mute)}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.blue{background:var(--tint);color:var(--brand)}
 .btn{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:8px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;color:var(--ink)}
-.btn:hover{border-color:#adb5bd}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover{border-color:#a7d8bf}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand-hover)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .ship{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .log{margin-top:14px;font-size:.82rem;color:var(--mute);min-height:1.2em}
 .phase .when{font-size:.8rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em}
 .phase h3{margin:6px 0 10px}.phase ul{margin:0;padding-left:18px;color:var(--mute)}.phase li{margin:4px 0}
-.cta{text-align:center;padding:72px 20px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.cta{text-align:center;padding:72px 20px;background:#04120d;color:#ecfdf5;border-radius:28px;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:-40% 20% auto;height:300px;background:radial-gradient(closest-side,rgb(52 211 153/.35),transparent);pointer-events:none}
+.cta>*{position:relative}.cta .lead{color:#9cc5b3!important}.cta .btn.pri{background:var(--grad);border:0;color:#04120d}
 .cta .btn{font-size:1rem;padding:14px 24px;border-radius:12px;text-decoration:none;display:inline-block;margin-top:12px}
 footer{padding:32px 0 48px;color:var(--mute);font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="https://dealindev.com">Dealin<span>dev</span></a>
+<header><div class="wrap"><a class="logo" href="https://dealindev.com" aria-label="Dealindev"><img src="/brand/dealindev-horizontal-color.svg" alt="Dealindev" width="138" height="40"></a>
 <nav><a href="#voices">Customers</a><a href="#flow">The fix</a><a href="#demo">Demo</a><a href="#roadmap">Roadmap</a><a href="#call">Talk</a></nav></div></header>
 
 <main class="wrap">
 <div class="hero">
 <span class="eyebrow">Proposal for Offe Market</span>
-<h1>Offe Market: closing the gap between the site and the shelf</h1>
+<h1>Offe Market: <span class="hl">closing the gap between the site and the shelf</span></h1>
 <p class="sub">A short proposal from Dealindev for Rachel Gannon and the Offe team</p>
 </div>
 
