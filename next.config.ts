@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/p/offe-market-k7q3", destination: "/proposals/offe-market-k7q3.html" },
+      { source: "/p/snag-sublets-m4x8", destination: "/proposals/snag-sublets-m4x8.html" },
     ];
   },
   async headers() {
