@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      { source: "/p/offe-market-k7q3", destination: "/proposals/offe-market-k7q3.html" },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path(p|proposals)/:rest*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
