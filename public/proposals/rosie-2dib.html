@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rosie: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for Rosie, based on what is public about Rosie.">
+<meta property="og:title" content="Rosie: a proposal from DealinDev">
+<meta property="og:description" content="One engineering team for families, Pros and ops, in every new city.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#e8590c;--accent-ink:#b8440a;--accent-soft:#fff1e8;--ink:#1d1a18;--mute:#58534f;--line:#ebe7e4;--bg:#f7f6f5;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a5300;--amberbg:#fff4d6;--green:#1a7f37;--greenbg:#e8f6ec;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#cfc8c3}
+.btn.pri{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.pri:hover{background:#9a3906}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.8rem;padding:6px 11px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:880px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+figure.green{background:var(--greenbg);border-color:#bfe5cb}figure.green blockquote{border-left-color:var(--green)}
+figure.neutral{background:var(--bg)}figure.neutral blockquote{border-left-color:#a8a29e}
+.ctag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:99px;margin-bottom:10px}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.stat{font-size:.92rem;color:var(--mute);margin:8px 0 16px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#36322f}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #d3ccc6;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#d3ccc6}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--amber);background:var(--amberbg);border-radius:10px;padding:6px 9px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:64px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dtabs{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+.dtabs button{border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.dtabs button[aria-selected=true]{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.pane[hidden]{display:none}
+.phone{position:relative;width:100%;max-width:380px;height:760px;margin:0 auto;background:#fff;border:10px solid #1d1a18;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e7e3e0}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.screen{flex:1;overflow-y:auto;padding:12px 14px 20px}
+.lbl{display:block;font-size:.76rem;font-weight:700;color:var(--mute);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.05em}
+select{width:100%;font:inherit;font-size:.9rem;padding:9px 10px;border:1px solid #d3ccc6;border-radius:10px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:6px 11px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true],.chip[aria-checked=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.days .chip{padding:6px 2px;text-align:center;border-radius:10px;line-height:1.2}
+.days .chip small{display:block;font-weight:500;font-size:.68rem}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg3 .chip{border-radius:10px;text-align:center}
+.count{font-size:.8rem;color:var(--mute);margin:12px 0 6px}
+.pro{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.pro .row{display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.pro b{display:block;font-size:.95rem}.pro small{color:var(--mute);font-size:.78rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;background:var(--bg);color:var(--mute);padding:2px 8px;border-radius:99px;margin:6px 4px 0 0}
+.avail{display:block;font-size:.78rem;font-weight:700;color:var(--green);margin:8px 0}
+.wait{background:var(--accent-soft);border-radius:14px;padding:16px;text-align:center}
+.wait p{margin:0 0 10px}
+.input{width:100%;font:inherit;font-size:.9rem;padding:10px;border:1px solid #d3ccc6;border-radius:10px;margin-bottom:8px}
+.empty{background:var(--bg);border-radius:14px;padding:18px;text-align:center;font-size:.88rem}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d1a18;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+.console{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ctop h3{margin:0;font-size:1.05rem}
+.ctrs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.ctr{background:var(--bg);border-radius:12px;padding:10px 12px}
+.ctr span{display:block;font-size:.76rem;color:var(--mute)}.ctr b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.ctr.red b{color:var(--red)}.ctr.green b{color:var(--green)}
+.cbody{display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start}
+.cbody.solo{grid-template-columns:1fr}
+@media(max-width:860px){.cbody{grid-template-columns:1fr}}
+.board{width:100%;border-collapse:collapse;font-size:.86rem}
+.board th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px;border-bottom:1px solid var(--line)}
+.board td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.board td:first-child{white-space:nowrap}
+.board tr.needs td{background:var(--redbg)}
+.board tr.covered td{background:var(--greenbg)}
+.st{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--bg);color:var(--mute)}
+.st.Confirmed{background:#eef2ff;color:#3b4cb8}.st.On{background:var(--amberbg);color:var(--amber)}.st.In{background:var(--accent-soft);color:var(--accent-ink)}.st.Done{background:var(--bg);color:var(--mute)}
+.st.Needs{background:var(--red);color:#fff}.st.Covered{background:var(--green);color:#fff}
+.tablewrap{overflow-x:auto}
+.side{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdfb}
+.side h4{margin:0 0 2px;font-size:.98rem}
+.bk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.bk .rk{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.78rem;display:grid;place-items:center;flex:none}
+.bk .tx{flex:1;min-width:0;font-size:.8rem}.bk .tx b{display:block;font-size:.88rem}
+.bk .state{font-size:.76rem;font-weight:700;white-space:nowrap}
+.state.w{color:var(--amber)}.state.a{color:var(--green)}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#ffc9a8)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#ffc9a8)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#2a1a12;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#ecd9cc;max-width:580px;margin:0 auto 24px}
+.cta .btn.pri{background:var(--accent);border-color:var(--accent);color:#1d1a18}.cta .btn.pri:hover{background:#ff6b1a}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#ecd9cc}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.ctr b{font-size:1.2rem}.console{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=Rosie%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Rosie: one engineering team for families, Pros and ops, in every new city</h1>
+<p class="sub">A short proposal from DealinDev, based on what is public about Rosie.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from public press, Rosie's own job posts, one App Store review and one parent's post. There are almost no public bug reports about Rosie, so this page looks at where growth puts pressure on the product.</p>
+
+<div class="group"><span class="gtag">A small team, a lot of cities</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Rosie serves nearly 300 families in the Seattle area with a full-time team of four plus a few part-time staff and more than 100 caregivers it calls Pros."</blockquote><figcaption class="src">GeekWire, Oct 2026</figcaption></figure>
+<figure class="card"><blockquote>"It plans to use the funding to fuel its growth and expansion, starting with a launch in Austin in early 2027, followed by San Francisco later in the year."</blockquote><figcaption class="src">GeekWire, Oct 2026</figcaption></figure>
+<figure class="card"><blockquote>"It runs separate apps for families and Pros, both released earlier this year."</blockquote><figcaption class="src">GeekWire, Oct 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">In Rosie's own words, about engineering</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"You will build and lead the engineering team as Rosie scales across new cities and establish the AI infrastructure and tenets to build the most intelligent platform in care."</blockquote><figcaption class="src">Rosie engineering job post</figcaption></figure>
+<figure class="card"><blockquote>"Rosie creates beautiful &amp; simple interfaces across web, mobile apps and text message for families and Pros to interact, book and manage their care or jobs."</blockquote><figcaption class="src">Rosie engineering job post</figcaption></figure>
+<figure class="card"><blockquote>"Not only will you manage the daily operations and program development, your primary goal is to build the AI automations that will do the work."</blockquote><figcaption class="src">Rosie operations engineer job post</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">What families say</span>
+<div class="qgrid">
+<figure class="card green"><blockquote>"Love how easy to use and flexible it is, and all the Rosie pros have been wonderful."</blockquote><figcaption class="src">App Store, Rosie Family, Sep 2026</figcaption></figure>
+<figure class="card neutral"><span class="ctag">One parent's question</span><blockquote>"There isn't a way to access it without paying, so I'm wondering if anyone has had any experiences with it?"</blockquote><figcaption class="src">Reddit, r/miamiparents, Mar 2026</figcaption></figure>
+</div></div>
+
+<p class="stat">App Store: Rosie Family, 4.6 from 7 ratings.</p>
+<div class="note">To be fair: a membership model is a normal choice, and families who use Rosie clearly like it. The one parent post is a single data point. It points to a gap worth closing: a way to see what Rosie is like, in your city, before joining.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How Rosie runs today</h2>
+<span class="flowlabel">Based on public pages and press, not on Rosie's internal data.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Family joins and picks a plan</span><span class="press">No way to preview before joining, per one parent's post</span></li>
+<li><span class="n">2</span><span class="t">Books a session in the app or by text</span></li>
+<li><span class="n">3</span><span class="t">Rosie matches a Pro</span><span class="press">Last-minute cancellations are filled by a mix of agents, humans and tools, per the ops job post</span></li>
+<li><span class="n">4</span><span class="t">Pro does the session</span><span class="press">Every new city adds more Pros to vet and onboard</span></li>
+<li><span class="n">5</span><span class="t">Family rebooks from their bench</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<p class="lead">Three pieces that carry Rosie into Austin and San Francisco without growing the team at the same pace.</p>
+<div class="grid g3">
+<div class="card fix"><h3>Family app with a preview before joining</h3>
+<p class="pf p"><b>Problem</b> Families cannot see what Rosie looks like in their city before they pay.</p>
+<p class="pf f"><b>Fix</b> A guest mode where a family picks their city, tasks and a time and sees sample availability and Pro profiles before creating an account, a clear plan chooser, and one booking flow shared by the app, web and text.</p></div>
+<div class="card fix"><h3>Pro app that runs shifts</h3>
+<p class="pf p"><b>Problem</b> More cities means more Pros who need clear shifts, notes and onboarding.</p>
+<p class="pf f"><b>Fix</b> Shift offers with accept and decline, check in and check out, the family's routine and safety notes at a glance, reminders, and a simple onboarding checklist for new Pros in each city.</p></div>
+<div class="card fix"><h3>Ops console that scales to new cities</h3>
+<p class="pf p"><b>Problem</b> A small ops team has to cover cancellations and launch cities at the same time.</p>
+<p class="pf f"><b>Fix</b> A live schedule board, ranked backup Pros when someone cancels with one tap shift offers, a Pro vetting and onboarding pipeline, and a city launch dashboard for Austin and San Francisco.</p></div>
+</div>
+<p class="closing">We would act as your engineering team for these three pieces while you hire, then hand over clean code and docs to whoever you bring in.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All names and numbers below are sample data, not real Rosie data.</p>
+<div class="dtabs" role="tablist" aria-label="Demo screens">
+<button role="tab" id="tab-fam" aria-selected="true" aria-controls="pane-fam">Family preview</button>
+<button role="tab" id="tab-ops" aria-selected="false" aria-controls="pane-ops" tabindex="-1">Ops console</button>
+</div>
+
+<div class="pane" id="pane-fam" role="tabpanel" aria-labelledby="tab-fam">
+<div class="phone" role="region" aria-label="Family preview demo, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA, GUEST PREVIEW</div>
+<div class="screen">
+<label class="lbl" for="city">City</label>
+<select id="city" aria-label="City">
+<option value="sea">Seattle</option>
+<option value="aus">Austin, early access</option>
+<option value="sf">San Francisco, coming soon</option>
+</select>
+<div id="filters">
+<span class="lbl" id="l-tasks">Tasks</span>
+<div class="chips" role="group" aria-labelledby="l-tasks" id="tasks">
+<button class="chip" aria-pressed="true" data-t="Childcare">Childcare</button>
+<button class="chip" aria-pressed="false" data-t="Laundry">Laundry</button>
+<button class="chip" aria-pressed="false" data-t="Kitchen reset">Kitchen reset</button>
+<button class="chip" aria-pressed="false" data-t="Meal prep">Meal prep</button>
+</div>
+<span class="lbl" id="l-day">Day</span>
+<div class="days" role="radiogroup" aria-labelledby="l-day" id="days"></div>
+<span class="lbl" id="l-time">Time of day</span>
+<div class="seg3" role="radiogroup" aria-labelledby="l-time" id="times">
+<button class="chip" role="radio" aria-checked="false" data-v="Morning">Morning</button>
+<button class="chip" role="radio" aria-checked="true" data-v="Afternoon">Afternoon</button>
+<button class="chip" role="radio" aria-checked="false" data-v="Evening">Evening</button>
+</div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="pros"></div>
+</div>
+</div>
+</div>
+
+<div class="pane" id="pane-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+<div class="console" role="region" aria-label="Ops console demo, sample data">
+<div class="ctop"><h3>Today, Seattle <span class="st">Sample data</span></h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" id="simCancel" aria-label="Simulate: a Pro cancels">Simulate: a Pro cancels</button><button class="btn sm" id="resetOps" aria-label="Reset ops demo">Reset demo</button></div></div>
+<div class="ctrs" aria-live="polite">
+<div class="ctr"><span>Sessions today</span><b id="c-total">6</b></div>
+<div class="ctr red"><span>Needs cover</span><b id="c-needs">0</b></div>
+<div class="ctr green"><span>Covered</span><b id="c-cov">0</b></div>
+</div>
+<div class="cbody solo" id="cbody">
+<div class="tablewrap"><table class="board" aria-label="Today's sessions, sample data"><thead><tr><th>Time</th><th>Family</th><th>Pro</th><th>Status</th></tr></thead><tbody id="board"></tbody></table></div>
+<aside class="side" id="side" hidden aria-label="Ranked backup Pros">
+<h4>Ranked backup Pros</h4>
+<p style="font-size:.78rem;color:var(--mute);margin:0 0 6px" id="sideFor"></p>
+<div id="backups"></div>
+</aside>
+</div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not Rosie's app.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits your launch dates</h2>
+<p class="lead">Ops first, because every city leans on it. Then Austin. Then San Francisco and a clean handover.</p>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 to 3</span><h3>Ops that scale</h3><p>The live schedule board, cancellation cover with ranked backups, and basic metrics for the team.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 4 to 7</span><h3>Ready for Austin</h3><p>The Pro app with shifts and onboarding, the family preview before joining, and city settings so a new city is configuration, not code.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 8 and on</span><h3>San Francisco and beyond</h3><p>The city launch dashboard, automated tests so releases stay safe, and a handover plan for the engineers you hire.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#ffb98f">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your team, or as your team while you hire, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=Rosie%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on public pages and press, checked December 14, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1800)}
+
+/* Family preview. Availability uses day offsets 0 to 4 from today. */
+var PROS=[
+ {name:"Maya",city:"sea",rating:4.9,tasks:["Childcare","Meal prep"],c:"#e8590c",av:[[0,"Afternoon"],[1,"Morning"],[2,"Afternoon"],[3,"Afternoon"],[4,"Evening"]]},
+ {name:"Jordan",city:"sea",rating:4.8,tasks:["Childcare","Laundry","Kitchen reset"],c:"#1a7f37",av:[[0,"Morning"],[1,"Afternoon"],[2,"Evening"],[3,"Afternoon"],[4,"Morning"]]},
+ {name:"Priya",city:"sea",rating:5.0,tasks:["Laundry","Kitchen reset","Meal prep"],c:"#3b4cb8",av:[[0,"Evening"],[1,"Afternoon"],[2,"Morning"],[3,"Afternoon"],[4,"Afternoon"]]},
+ {name:"Sam",city:"sea",rating:4.7,tasks:["Childcare"],c:"#9d174d",av:[[0,"Afternoon"],[1,"Evening"],[3,"Morning"],[4,"Afternoon"]]},
+ {name:"Lena",city:"sea",rating:4.9,tasks:["Kitchen reset","Laundry"],c:"#0e7490",av:[[1,"Morning"],[2,"Afternoon"],[3,"Evening"]]},
+ {name:"Carlos",city:"aus",rating:4.8,tasks:["Childcare","Meal prep"],c:"#b8440a",av:[[0,"Afternoon"],[2,"Morning"],[3,"Afternoon"]]},
+ {name:"Avery",city:"aus",rating:4.9,tasks:["Childcare","Laundry"],c:"#6d28d9",av:[[1,"Afternoon"],[3,"Afternoon"],[4,"Evening"]]}
+];
+var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var today=new Date(),DAYS=[];
+for(var i=0;i<5;i++){var d=new Date(today);d.setDate(today.getDate()+i);DAYS.push({full:DN[d.getDay()],short:i===0?"Today":DN[d.getDay()].slice(0,3),date:d.getDate()})}
+var F;
+function defaults(){F={city:"sea",tasks:["Childcare"],day:3,time:"Afternoon"}}
+defaults();
+$("days").innerHTML=DAYS.map(function(d,i){return '<button class="chip" role="radio" aria-checked="false" data-i="'+i+'" aria-label="'+d.full+'">'+d.short+'<small>'+d.date+'</small></button>'}).join("");
+function syncF(){
+ $("city").value=F.city;
+ document.querySelectorAll("#tasks .chip").forEach(function(b){b.setAttribute("aria-pressed",F.tasks.indexOf(b.dataset.t)>-1)});
+ document.querySelectorAll("#days .chip").forEach(function(b){b.setAttribute("aria-checked",+b.dataset.i===F.day)});
+ document.querySelectorAll("#times .chip").forEach(function(b){b.setAttribute("aria-checked",b.dataset.v===F.time)});
+}
+function renderF(){
+ syncF();
+ var out=$("pros");
+ $("filters").hidden=F.city==="sf";
+ if(F.city==="sf"){
+  $("count").textContent="";
+  out.innerHTML='<div class="wait"><p><b>San Francisco is coming soon.</b><br>Be first to know when sample Pros open up near you.</p><label class="lbl" for="wEmail" style="text-align:left">Email</label><input class="input" id="wEmail" type="email" placeholder="you@example.com" autocomplete="off"><button class="btn pri full" id="wBtn">Join the waitlist</button></div>';
+  $("wBtn").onclick=function(){toast("Demo only")};
+  return;
+ }
+ var dayName=DAYS[F.day].full,m=PROS.filter(function(p){
+  return p.city===F.city&&F.tasks.every(function(t){return p.tasks.indexOf(t)>-1})&&p.av.some(function(a){return a[0]===F.day&&a[1]===F.time})});
+ var shown=m.slice(0,3);
+ $("count").textContent=shown.length+" sample Pro"+(shown.length===1?"":"s")+" available"+(F.city==="aus"?", Austin early access":"");
+ if(!shown.length){out.innerHTML='<div class="empty">No sample Pros match this exact time. Try another day or time of day.</div>';return}
+ out.innerHTML=shown.map(function(p){
+  return '<div class="pro"><div class="row"><span class="av" style="background:'+p.c+'" aria-hidden="true">'+p.name[0]+'</span><span><b>'+p.name+'</b><small>★ '+p.rating.toFixed(1)+' (sample)</small></span></div>'+p.tasks.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'<span class="avail">Available '+dayName+' '+F.time.toLowerCase()+'</span><button class="btn pri full join" aria-label="Join to book with '+p.name+'">Join to book</button></div>'}).join("");
+ out.querySelectorAll(".join").forEach(function(b){b.onclick=function(){toast("Demo only: this is where sign-up would start")}});
+}
+$("city").onchange=function(){F.city=this.value;renderF()};
+document.querySelectorAll("#tasks .chip").forEach(function(b){b.onclick=function(){var t=b.dataset.t,i=F.tasks.indexOf(t);if(i>-1)F.tasks.splice(i,1);else F.tasks.push(t);renderF()}});
+document.querySelectorAll("#days .chip").forEach(function(b){b.onclick=function(){F.day=+b.dataset.i;renderF()}});
+document.querySelectorAll("#times .chip").forEach(function(b){b.onclick=function(){F.time=b.dataset.v;renderF()}});
+function arrows(id,get,set){$(id).addEventListener("keydown",function(e){if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();var bs=[].slice.call(document.querySelectorAll("#"+id+" .chip")),i=get(bs);i=(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length;set(bs[i]);renderF();bs[i].focus()})}
+arrows("days",function(){return F.day},function(b){F.day=+b.dataset.i});
+arrows("times",function(bs){return bs.findIndex(function(b){return b.dataset.v===F.time})},function(b){F.time=b.dataset.v});
+
+/* Ops console */
+var BASE=[
+ {t:"8:00 AM",fam:"Hannah",pro:"Jordan",s:"Done"},
+ {t:"9:30 AM",fam:"Leo",pro:"Priya",s:"Done"},
+ {t:"12:00 PM",fam:"Olivia",pro:"Maya",s:"In progress"},
+ {t:"2:00 PM",fam:"Noah",pro:"Sam",s:"On the way"},
+ {t:"4:30 PM",fam:"Emma",pro:"Lena",s:"Confirmed"},
+ {t:"6:00 PM",fam:"Ava",pro:"Chris",s:"Confirmed"}
+];
+var BACKUPS=[
+ {name:"Riley",dist:"0.8 mi",past:4,avail:"Free all evening"},
+ {name:"Maya",dist:"1.2 mi",past:2,avail:"Free from 4 PM"},
+ {name:"Jordan",dist:"2.5 mi",past:6,avail:"Free from 4:30 PM"},
+ {name:"Lena",dist:"3.1 mi",past:0,avail:"Free from 5 PM"}
+];
+var O,run=0;
+function resetO(){run++;O={rows:BASE.map(function(r){return Object.assign({},r)}),target:-1,offers:{},accepted:null}}
+function cls(s){return s.split(" ")[0]}
+function renderO(){
+ $("board").innerHTML=O.rows.map(function(r,i){var rc=r.s==="Needs cover"?"needs":(r.s==="Covered"?"covered":"");
+  return '<tr class="'+rc+'"><td>'+r.t+'</td><td>'+r.fam+'</td><td>'+r.pro+'</td><td><span class="st '+cls(r.s)+'">'+r.s+'</span></td></tr>'}).join("");
+ $("c-total").textContent=O.rows.length;
+ $("c-needs").textContent=O.rows.filter(function(r){return r.s==="Needs cover"}).length;
+ $("c-cov").textContent=O.rows.filter(function(r){return r.s==="Covered"}).length;
+ var open=O.target>-1;$("side").hidden=!open;$("cbody").className="cbody"+(open?"":" solo");
+ $("simCancel").disabled=open;
+ if(!open)return;
+ var tr=O.rows[O.target];
+ $("sideFor").textContent="For "+tr.fam+", "+tr.t+". Ranked by distance, past sessions with this family and availability. Sample data.";
+ $("backups").innerHTML=BACKUPS.map(function(b,i){
+  var st=O.offers[i],right;
+  if(st==="accepted")right='<span class="state a">✓ Accepted</span>';
+  else if(st==="waiting")right='<span class="state w">Offered, waiting</span>';
+  else right='<button class="btn sm offer" data-i="'+i+'" aria-label="Offer shift to '+b.name+'"'+(O.accepted!==null||Object.keys(O.offers).length?' disabled':'')+'>Offer shift</button>';
+  return '<div class="bk"><span class="rk">'+(i+1)+'</span><span class="tx"><b>'+b.name+'</b>'+b.dist+', '+b.past+' past sessions with this family, '+b.avail+'</span>'+right+'</div>'}).join("");
+ $("backups").querySelectorAll(".offer").forEach(function(btn){btn.onclick=function(){
+  var i=+btn.dataset.i,r=run;O.offers[i]="waiting";renderO();
+  setTimeout(function(){if(r!==run)return;O.offers[i]="accepted";O.accepted=i;var row=O.rows[O.target];row.s="Covered";row.pro=BACKUPS[i].name;renderO()},2000);
+ }});
+}
+$("simCancel").onclick=function(){var i=4;O.target=i;O.rows[i].s="Needs cover";O.rows[i].pro=O.rows[i].pro+" (cancelled)";renderO();toast("Sample: "+BASE[i].pro+" cancelled the "+BASE[i].t+" session")};
+$("resetOps").onclick=function(){resetO();renderO();toast("Demo reset")};
+
+var tabs=[$("tab-fam"),$("tab-ops")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+resetO();renderO();renderF();
+})();
+</script>
+</body>
+</html>
