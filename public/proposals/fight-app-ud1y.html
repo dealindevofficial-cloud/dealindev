@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fight App: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for Fight App, based on its public announcement.">
+<meta property="og:title" content="Fight App: a proposal from DealinDev">
+<meta property="og:description" content="Ready for January 1, on iOS, Android and the web.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#d62828;--accent-ink:#b01f1f;--accent-soft:#fdeeee;--ink:#17171a;--mute:#55555e;--line:#e8e8ec;--bg:#f6f6f8;--card:#fff;--amber:#8a5300;--amberbg:#fff4d6;--green:#1a7f37;--greenbg:#e8f6ec;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c9c9d1}
+.btn.pri{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.pri:hover{background:#8f1818}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.8rem;padding:6px 11px}
+.btn.full{width:100%;border-radius:12px;padding:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:860px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.who{font-size:.85rem;font-weight:600;margin:0 0 4px}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#33333a}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #cbcbd3;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#cbcbd3}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--amber);background:var(--amberbg);border-radius:10px;padding:6px 9px}
+.aud{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.aud span{font-size:.86rem;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.aud span b{color:var(--accent-ink)}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--accent-ink)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.demo-wrap{display:flex;flex-direction:column;align-items:center}
+.phone{position:relative;width:100%;max-width:380px;height:760px;background:#fff;border:10px solid #17171a;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e4e4e9}
+.samplebar{flex:none;text-align:center;font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 6px;letter-spacing:.04em}
+.tabs{flex:none;display:flex;gap:4px;padding:10px 14px 0}
+.tabs button{flex:1;border:0;background:var(--bg);font:inherit;font-weight:600;font-size:.86rem;padding:9px 6px;border-radius:12px;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--accent-ink);color:#fff}
+.screen{flex:1;overflow-y:auto;padding:12px 14px 20px}
+.screen[hidden]{display:none}
+.lbl{display:block;font-size:.74rem;font-weight:700;color:var(--mute);margin:8px 0 5px;text-transform:uppercase;letter-spacing:.05em}
+select,.input{width:100%;font:inherit;font-size:.9rem;padding:9px 10px;border:1px solid #cbcbd3;border-radius:10px;background:#fff}
+.stnote{font-size:.76rem;font-weight:600;margin-top:6px}
+.stnote.ok{color:var(--green)}.stnote.no{color:var(--amber)}
+.fc{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;cursor:pointer}
+.fc:hover{border-color:#c9c9d1}
+.fc[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.fc .ev{font-size:.72rem;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.fc b{display:block;font-size:.92rem}
+.market{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:#fcfcfd}
+.market h4{margin:0 0 8px;font-size:.95rem}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.sides button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;font-weight:700;padding:9px 6px;border-radius:10px;cursor:pointer;line-height:1.3}
+.sides button small{display:block;font-weight:600;color:var(--mute)}
+.sides button[aria-checked=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.sheet-bg{position:absolute;inset:0;background:rgba(20,20,26,.4);display:flex;align-items:flex-end;z-index:5}
+.sheet-bg[hidden]{display:none}
+.sheet{position:relative;background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px 18px 24px}
+.sheet h3{margin:0 0 8px;font-size:1.05rem;padding-right:40px}
+.sheet .x{position:absolute;right:14px;top:12px;border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.sheet p{font-size:.88rem;margin:0 0 12px;color:#33333a}
+.ok{background:var(--greenbg);color:var(--green);border-radius:12px;padding:14px;font-weight:700;text-align:center}
+.warn{background:var(--amberbg);color:#5c3800;border-radius:12px;padding:12px;font-size:.88rem;font-weight:600;margin-bottom:10px}
+.fighter{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.fighter .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7a1010);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.fighter b{display:block}.fighter small{display:block;font-size:.78rem;color:var(--mute)}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.amts button{border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;padding:10px;border-radius:10px;cursor:pointer}
+.amts button[aria-checked=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.brk{font-size:.82rem;background:var(--bg);border-radius:10px;padding:10px;margin-bottom:8px}
+.brk div{display:flex;justify-content:space-between}
+.brk .f{font-weight:700;color:var(--green)}
+.promo{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:16px}
+.promo h4{margin:0 0 8px;font-size:.95rem}
+.ctrs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.ctr{background:var(--bg);border-radius:10px;padding:8px}
+.ctr span{display:block;font-size:.66rem;color:var(--mute);line-height:1.25}.ctr b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.evl{list-style:none;margin:0 0 10px;padding:0}
+.evl li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;padding:7px 0;border-top:1px solid var(--line)}
+.chip{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.chip.live{background:var(--accent-soft);color:var(--accent-ink)}.chip.up{background:#eef2ff;color:#3b4cb8}.chip.done{background:var(--bg);color:var(--mute)}.chip.new{background:var(--greenbg);color:var(--green)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#17171a;color:#fff;font-size:.85rem;padding:8px 16px;border-radius:99px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:12px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#f2a6a6)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#f2a6a6)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#1a0e0e;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#e6d3d3;max-width:580px;margin:0 auto 24px}
+.cta .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.cta .btn.pri:hover{background:#ef3a3a}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#e6d3d3}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=Fight%20App%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Fight App: ready for January 1, on iOS, Android and the web</h1>
+<p class="sub">A short proposal from DealinDev, based on your public announcement.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What you said</a><a href="#today">Launch day</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What you have said publicly</h2>
+<p class="lead">Taken word for word from the Fight App announcement of December 9, 2026. Fight App is pre-launch, so there are no user reviews yet.</p>
+
+<div class="group"><span class="gtag">The date</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Fight App launches nationwide on January 1, 2027, subject to state availability"</blockquote><figcaption class="src">Fight App announcement, GlobeNewswire, Dec 9, 2026</figcaption></figure>
+<figure class="card"><blockquote>"more than 10,000 fans are already on the waitlist"</blockquote><figcaption class="src">Fight App announcement, GlobeNewswire, Dec 9, 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">The product</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Every fighter gets a profile with their record, rankings, schedule and stats, plus in-app tipping (patent pending) that sends 97 percent of every tip straight to the fighter."</blockquote><figcaption class="src">Fight App announcement, GlobeNewswire, Dec 9, 2026</figcaption></figure>
+<figure class="card"><blockquote>"Fight App already partners with more than 40 promotions and covers more than 150,000 verified fighters, with plans to reach 300,000 by the end of 2027."</blockquote><figcaption class="src">Fight App announcement, GlobeNewswire, Dec 9, 2026</figcaption></figure>
+<figure class="card"><blockquote>"Fans set the market, fighters get paid directly by the people who watch them, and promoters finally share in the value their events create."</blockquote><p class="who">Dan Anderson, founder and CEO</p><figcaption class="src">Fight App announcement, GlobeNewswire, Dec 9, 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">The plan for the money</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Fight App will use the funding to provide liquidity for its markets, onboard more leagues and promoters, expand into additional combat sports, grow its product and engineering teams, and scale its marketing and brand ambassador programs."</blockquote><figcaption class="src">Fight App announcement, GlobeNewswire, Dec 9, 2026</figcaption></figure>
+</div></div>
+
+<div class="note">To be fair: we do not know what you have already built, and we are not claiming the app is behind. Launches this size are won in the details: a first session that never fails, fighter pages that load fast, and a clear answer for every state. That is where extra hands help most.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>What launch day asks of the app</h2>
+<span class="flowlabel">Based on Fight App's public announcement, not on its internal data.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Fan opens the app</span><span class="press">10,000+ waitlist fans can arrive at once</span></li>
+<li><span class="n">2</span><span class="t">Browses a fight card</span></li>
+<li><span class="n">3</span><span class="t">Views a fighter and the market</span><span class="press">150,000+ fighter profiles to load fast</span></li>
+<li><span class="n">4</span><span class="t">Places an order through the exchange partner</span><span class="press">State availability decides who can trade</span></li>
+<li><span class="n">5</span><span class="t">Watches the fight, then settles</span></li>
+</ol>
+<div class="aud"><span><b>Fighters:</b> profile and tipping</span><span><b>Promoters:</b> events and revenue share</span></div>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<p class="lead">Launch-critical pieces first, then fighters and tipping, then the promoter side.</p>
+<div class="grid g3">
+<div class="card fix"><h3>Launch-critical: one app on iOS, Android and web</h3>
+<p class="pf p"><b>Need</b> Every fan on the waitlist gets a first session that just works.</p>
+<p class="pf f"><b>Build</b> Sign-up and sign-in, an age and state availability gate, fight cards, fighter pages, the market view and order flow on top of your exchange partner (integration details to confirm on a call), notifications, and monitoring from day one.</p></div>
+<div class="card fix"><h3>Fighters and tipping</h3>
+<p class="pf p"><b>Need</b> Fighter pages that load fast and a tip flow fans trust.</p>
+<p class="pf f"><b>Build</b> Fighter profile pages from your 150,000+ dataset with fast search, the tipping flow with a clear "97 percent goes to the fighter" breakdown, tip receipts, and payout status for fighters.</p></div>
+<div class="card fix"><h3>Promoters and launch operations</h3>
+<p class="pf p"><b>Need</b> Promoters see their events and share, and your team controls the rollout.</p>
+<p class="pf f"><b>Build</b> A promoter dashboard for events and their share of platform revenue, admin tools to onboard leagues and fighters, feature flags and staged rollout by state, and load testing for launch week.</p></div>
+</div>
+<p class="closing">We would not promise everything by January 1. We would ship the launch-critical pieces first, then keep going week by week.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All fights, fighters and numbers are invented sample data. No real markets, no real money.</p>
+<div class="demo-wrap">
+<div class="phone" role="region" aria-label="Interactive demo, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA, NO REAL MARKETS OR MONEY</div>
+<div class="tabs" role="tablist" aria-label="Demo screens">
+<button role="tab" id="tab-fan" aria-selected="true" aria-controls="scr-fan">Fan</button>
+<button role="tab" id="tab-fp" aria-selected="false" aria-controls="scr-fp" tabindex="-1">Fighter and promoter</button>
+</div>
+
+<div class="screen" id="scr-fan" role="tabpanel" aria-labelledby="tab-fan">
+<label class="lbl" for="state">Your state (sample)</label>
+<select id="state" aria-label="Your state, sample">
+<option value="NY">New York, available (sample)</option>
+<option value="TX">Texas, not yet available (sample)</option>
+<option value="FL">Florida, available (sample)</option>
+<option value="OH">Ohio, not yet available (sample)</option>
+</select>
+<p class="stnote" id="stnote" aria-live="polite"></p>
+<span class="lbl">Fight cards (sample)</span>
+<div id="cards"></div>
+<div id="market"></div>
+</div>
+
+<div class="screen" id="scr-fp" role="tabpanel" aria-labelledby="tab-fp" hidden>
+<div class="fighter"><span class="av" aria-hidden="true">RV</span><span><b>Rook "The Anvil" Vantara</b><small>Record 14-3-0 (sample)</small><small>Next fight: Iron Harbor 12, Jan 30 (sample)</small></span></div>
+<span class="lbl" id="l-tip">Tip this fighter</span>
+<div class="amts" role="radiogroup" aria-labelledby="l-tip" id="amts">
+<button role="radio" aria-checked="false" data-a="5">$5</button>
+<button role="radio" aria-checked="true" data-a="10">$10</button>
+<button role="radio" aria-checked="false" data-a="25">$25</button>
+</div>
+<div class="brk" id="brk" aria-live="polite"></div>
+<div id="tipArea"><button class="btn pri full" id="tipBtn" aria-label="Confirm tip">Confirm tip</button></div>
+
+<div class="promo" aria-label="Promoter dashboard, sample data">
+<h4>Promoter dashboard <span class="chip done">Sample</span></h4>
+<div class="ctrs" aria-live="polite">
+<div class="ctr"><span>Events this month (sample)</span><b id="c-ev"></b></div>
+<div class="ctr"><span>Fans reached (sample)</span><b id="c-fans"></b></div>
+<div class="ctr"><span>Revenue share (sample)</span><b id="c-rev"></b></div>
+</div>
+<ul class="evl" id="evl"></ul>
+<button class="btn full" id="addEv" aria-label="Simulate: add an event">Simulate: add an event</button>
+</div>
+<p style="text-align:center;margin:12px 0 0"><button class="linkbtn" id="resetFp" aria-label="Reset demo">Reset demo</button></p>
+</div>
+
+<div class="sheet-bg" id="sheetBg" hidden>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" id="sheet"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<p class="caption">Mock for illustration. Not Fight App's app. Sample data only.</p>
+</div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap built around your launch</h2>
+<p class="lead">Honest about scope: launch-critical first, then the rest in steady weekly steps.</p>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Before January 1</span><h3>Launch-critical</h3><p>Sign-in, state gate, fight cards, fighter pages, the market and order flow, monitoring, and load tests for the waitlist surge.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">January</span><h3>Stabilize and measure</h3><p>Fix what launch week shows, staged rollout by state, fighter tipping and payout status, and the first IFL fight cards on January 23.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">February and on</span><h3>Grow</h3><p>The promoter dashboard, onboarding tools for new leagues, and the next combat sports.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#ff9b9b">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would fit around your launch, and to hear what is already built and where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=Fight%20App%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on Fight App's public announcement of December 9, 2026, checked December 14, 2026.</p>
+</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+var AVAIL={NY:true,TX:false,FL:true,OH:false};
+var FIGHTS=[
+ {ev:"Iron Harbor 12, main event",a:"Rook Vantara",b:"Dax Holloway",pa:62},
+ {ev:"Iron Harbor 12, co-main",a:"Mira Solvang",b:"Kenji Arroway",pa:48},
+ {ev:"Northline FC 7",a:"Tobias Crane",b:"Eli Marquette",pa:71},
+ {ev:"Northline FC 7",a:"Zara Quill",b:"Nia Brightwater",pa:55}
+];
+var S;function resetFan(){S={state:"NY",fight:null,side:null}}
+resetFan();
+function renderFan(){
+ $("state").value=S.state;
+ var ok=AVAIL[S.state];
+ $("stnote").className="stnote "+(ok?"ok":"no");
+ $("stnote").textContent=ok?"Available in this state (sample)":"Not yet available in this state (sample)";
+ $("cards").innerHTML=FIGHTS.map(function(f,i){return '<button class="fc" aria-pressed="'+(S.fight===i)+'" data-i="'+i+'" aria-label="Open market: '+f.a+' vs '+f.b+'"><span class="ev">'+f.ev+'</span><b>'+f.a+' vs '+f.b+'</b></button>'}).join("");
+ $("cards").querySelectorAll(".fc").forEach(function(b){b.onclick=function(){S.fight=+b.dataset.i;S.side=null;renderFan();$("market").scrollIntoView({block:"nearest"})}});
+ if(S.fight===null){$("market").innerHTML="";return}
+ var f=FIGHTS[S.fight],pb=100-f.pa;
+ $("market").innerHTML='<div class="market"><h4>'+f.a+' vs '+f.b+'</h4><div class="bar" aria-hidden="true"><i style="width:'+f.pa+'%;background:var(--accent)"></i><i style="width:'+pb+'%;background:#3b4cb8"></i></div><div class="sides" role="radiogroup" aria-label="Choose a side" id="sides"><button role="radio" aria-checked="'+(S.side==="a")+'" data-s="a">'+f.a+'<small>'+f.pa+' percent (sample)</small></button><button role="radio" aria-checked="'+(S.side==="b")+'" data-s="b">'+f.b+'<small>'+pb+' percent (sample)</small></button></div><button class="btn pri full" id="review" '+(S.side?"":"disabled")+' aria-label="Review order">Review order</button></div>';
+ $("sides").querySelectorAll("button").forEach(function(b){b.onclick=function(){S.side=b.dataset.s;renderFan();var r=document.querySelector('#sides [data-s="'+S.side+'"]');r&&r.focus()}});
+ $("review").onclick=openReview;
+}
+var lastFocus;
+function openSheet(html,from){lastFocus=from;$("sheet").innerHTML='<button class="x" id="shClose" aria-label="Close">×</button>'+html;$("sheetBg").hidden=false;$("shClose").onclick=closeSheet;$("shClose").focus()}
+function closeSheet(){if($("sheetBg").hidden)return;$("sheetBg").hidden=true;if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus()}
+$("sheetBg").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function openReview(){
+ var f=FIGHTS[S.fight],pick=S.side==="a"?f.a:f.b;
+ if(!AVAIL[S.state]){
+  openSheet('<h3 id="sh-t">Not available in your state yet</h3><div class="warn">Not available in your state yet. Join the waitlist.</div><label class="lbl" for="wEmail">Email</label><input class="input" id="wEmail" type="email" placeholder="you@example.com" autocomplete="off" style="margin-bottom:10px"><button class="btn pri full" id="wBtn">Join the waitlist</button>',$("review"));
+  $("wBtn").onclick=function(){toast("Demo only")};return;
+ }
+ openSheet('<h3 id="sh-t">Review order</h3><p><b>'+pick+'</b> to win, '+f.a+' vs '+f.b+'.</p><p>Order sent through the exchange partner (demo)</p><div id="ordArea"><button class="btn pri full" id="confirmOrd">Confirm</button></div>',$("review"));
+ $("confirmOrd").onclick=function(){$("ordArea").innerHTML='<div class="ok" role="status">✓ Order placed (demo)</div>';$("shClose").focus()};
+}
+$("state").onchange=function(){S.state=this.value;renderFan()};
+
+var BASE_EV=[{n:"Iron Harbor 12",d:"Jan 30",s:"up"},{n:"Northline FC 7",d:"Jan 16",s:"live"},{n:"Coastline Grappling 3",d:"Jan 4",s:"done"}];
+var LABEL={up:"Upcoming",live:"On sale",done:"Settled",new:"Just added"};
+var NEW=["Summit Kickboxing 2","Riverbend MMA 9","Harborlight Boxing 5","Canyon Combat 1"];
+var P,amt;
+function resetFp(){P={ev:BASE_EV.map(function(e){return Object.assign({},e)}),fans:18400,rev:2150,added:0};amt=10}
+resetFp();
+function money(n){return "$"+n.toLocaleString("en-US")}
+function renderFp(){
+ document.querySelectorAll("#amts button").forEach(function(b){b.setAttribute("aria-checked",+b.dataset.a===amt)});
+ var f=Math.round(amt*97)/100,p=Math.round((amt-f)*100)/100;
+ $("brk").innerHTML='<div class="f"><span>To the fighter (97 percent)</span><span>$'+f.toFixed(2)+'</span></div><div><span>Platform (3 percent)</span><span>$'+p.toFixed(2)+'</span></div><div style="margin-top:4px;color:var(--mute)"><span>97 percent to the fighter, shown before you confirm</span></div>';
+ $("c-ev").textContent=P.ev.length;$("c-fans").textContent=P.fans.toLocaleString("en-US");$("c-rev").textContent=money(P.rev);
+ $("evl").innerHTML=P.ev.map(function(e){return '<li><span>'+e.n+', '+e.d+'</span><span class="chip '+e.s+'">'+LABEL[e.s]+'</span></li>'}).join("");
+ $("addEv").disabled=P.added>=NEW.length;
+}
+document.querySelectorAll("#amts button").forEach(function(b){b.onclick=function(){amt=+b.dataset.a;$("tipArea").innerHTML='<button class="btn pri full" id="tipBtn" aria-label="Confirm tip">Confirm tip</button>';bindTip();renderFp()}});
+function bindTip(){$("tipBtn").onclick=function(){$("tipArea").innerHTML='<div class="ok" role="status">✓ Tip sent (demo): $'+(amt*0.97).toFixed(2)+' to Rook Vantara</div>'}}
+bindTip();
+$("addEv").onclick=function(){var n=NEW[P.added];P.added++;P.ev.unshift({n:n,d:"Feb "+(6+P.added*7),s:"new"});P.fans+=2600;P.rev+=340;renderFp();toast("Sample event added")};
+$("resetFp").onclick=function(){resetFp();resetFan();$("tipArea").innerHTML='<button class="btn pri full" id="tipBtn" aria-label="Confirm tip">Confirm tip</button>';bindTip();closeSheet();renderFp();renderFan();toast("Demo reset")};
+
+var tabs=[$("tab-fan"),$("tab-fp")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j});closeSheet()}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+renderFan();renderFp();
+})();
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
       { source: "/p/bites-food-r2v9", destination: "/proposals/bites-food-r2v9.html" },
       { source: "/p/clockout-viss", destination: "/proposals/clockout-viss.html" },
       { source: "/p/rosie-2dib", destination: "/proposals/rosie-2dib.html" },
+      { source: "/p/fight-app-ud1y", destination: "/proposals/fight-app-ud1y.html" },
     ];
   },
   async headers() {
