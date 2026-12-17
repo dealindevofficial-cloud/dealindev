@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>radEmploy: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for radEmploy, based on what is public about radEmploy.">
+<meta property="og:title" content="radEmploy: a proposal from DealinDev">
+<meta property="og:description" content="The workforce platform for imaging, built to scale and built for mobile.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#0b7285;--accent-ink:#095c6b;--accent-soft:#e6f4f6;--ink:#152022;--mute:#51605f;--line:#e2e9ea;--bg:#f5f8f8;--card:#fff;--amber:#8a5300;--amberbg:#fff4d6;--green:#1a7f37;--greenbg:#e8f6ec;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c3d0d1}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-ink)}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#2f3b3c}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #c3d0d1;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.ftitle{font-weight:700;font-size:.95rem;margin:18px 0 10px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.flow.f5{grid-template-columns:repeat(5,1fr)}.flow.f4{grid-template-columns:repeat(4,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#c3d0d1}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--amber);background:var(--amberbg);border-radius:10px;padding:6px 9px}
+@media(max-width:900px){.flow.f5,.flow.f4{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dtabs{display:flex;gap:6px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+.dtabs button{border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.dtabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane[hidden]{display:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.22)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ptop h3{margin:0;font-size:1.05rem}
+.sample{font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:2px 9px;border-radius:99px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;align-items:end;margin:10px 0}
+@media(max-width:820px){.filters{grid-template-columns:1fr}}
+.lbl{display:block;font-size:.74rem;font-weight:700;color:var(--mute);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+select{width:100%;font:inherit;font-size:.9rem;padding:9px 10px;border:1px solid #c3d0d1;border-radius:10px;background:#fff}
+.swrow{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600}
+.sw{position:relative;width:44px;height:26px;border-radius:99px;background:#cfd8d9;border:0;cursor:pointer;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]:after{left:21px}
+.count{font-size:.82rem;color:var(--mute);margin:6px 0 10px}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cand{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.cand .row{display:flex;gap:10px;align-items:center}
+.ini{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex:none}
+.cand b{display:block;font-size:.95rem}.cand small{color:var(--mute);font-size:.78rem}
+.v{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;width:fit-content}
+.v.y{background:var(--greenbg);color:var(--green)}.v.n{background:var(--bg);color:var(--mute)}
+.empty{background:var(--bg);border-radius:14px;padding:18px;text-align:center;font-size:.9rem;grid-column:1/-1}
+.pipe-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 10px}
+.pipe-h h4{margin:0;font-size:1rem}
+.ctrs{display:flex;gap:8px;flex-wrap:wrap}
+.ctr{background:var(--bg);border-radius:10px;padding:6px 10px;font-size:.78rem;color:var(--mute)}
+.ctr b{color:var(--ink);font-size:1rem;margin-left:4px;font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:820px){.pipe{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.pipe{grid-template-columns:1fr}}
+.col{background:var(--bg);border-radius:14px;padding:10px;min-height:110px}
+.col h5{margin:0 0 8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.pc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;font-size:.8rem;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pc.offer{border-color:#bfe5cb;background:var(--greenbg)}
+.col .hint{font-size:.76rem;color:#8a9696}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.phone{position:relative;width:100%;max-width:380px;height:720px;margin:0 auto;background:#fff;border:10px solid #152022;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e1e8e9}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.screen{flex:1;overflow-y:auto;padding:14px 14px 20px}
+.hello{font-size:1.05rem;font-weight:700;margin:0 0 10px}
+.cred{border:1px solid var(--line);border-radius:14px;padding:14px}
+.cred .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+.steps3 span{font-size:.72rem;font-weight:700;text-align:center;padding:6px 2px;border-radius:8px;background:var(--bg);color:#8a9696}
+.steps3 span.on{background:var(--accent-soft);color:var(--accent-ink)}
+.steps3 span.ok{background:var(--greenbg);color:var(--green)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--amber);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-left:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.job{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
+.job:hover{border-color:#c3d0d1}
+.job .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.job b{font-size:.92rem}.job small{display:block;color:var(--mute);font-size:.78rem}
+.match{font-size:.7rem;font-weight:700;background:var(--greenbg);color:var(--green);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.booked{font-size:.72rem;font-weight:700;color:var(--accent-ink);margin-top:4px;display:block}
+.sheet-bg{position:absolute;inset:0;background:rgba(15,25,27,.4);display:flex;align-items:flex-end;z-index:5}
+.sheet-bg[hidden]{display:none}
+.sheet{position:relative;background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px 18px 24px}
+.sheet h3{margin:0 0 4px;font-size:1.02rem;padding-right:40px}
+.sheet .x{position:absolute;right:14px;top:12px;border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.slots button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.84rem;font-weight:600;padding:12px 6px;border-radius:12px;cursor:pointer}
+.slots button:hover{border-color:var(--accent)}
+.ok{background:var(--greenbg);color:var(--green);border-radius:12px;padding:14px;font-weight:700;text-align:center;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#152022;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#99d1da)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#99d1da)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#0d2b30;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#cfe4e7;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#cfe4e7}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=radEmploy%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>radEmploy: the workforce platform for imaging, built to scale and built for mobile</h1>
+<p class="sub">A short proposal from DealinDev, based on what is public about radEmploy.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from the radEmploy announcement and from Series Buffalo. There are no public bug reports about radEmploy, so this page looks at what growth asks of the product.</p>
+
+<div class="group"><span class="gtag">The vision</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"We're not building another job board. We're building the workforce infrastructure medical imaging has never had"</blockquote><figcaption class="src">Joel Horsford, radEmploy announcement, GlobeNewswire, Dec 8, 2026</figcaption></figure>
+<figure class="card"><blockquote>"Through AI-powered matching, credential-based candidate discovery, employer recruitment tools, and dedicated recruiting support, radEmploy identifies qualified talent and streamlines the hiring process."</blockquote><figcaption class="src">radEmploy announcement, Dec 8, 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">The growth</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"In the past year, radEmploy has grown from 10,000 to more than 50,000 medical imaging professionals on its platform."</blockquote><figcaption class="src">Series Buffalo, Dec 10, 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">The plan</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"The new funding will support the company's technology development and expansion across New York State."</blockquote><figcaption class="src">Series Buffalo, Dec 10, 2026</figcaption></figure>
+<figure class="card"><blockquote>"A major priority is accelerating adoption of its AI-powered, self-service employer platform, which allows hospitals and imaging centers to sign up, discover qualified candidates and make hiring requests directly."</blockquote><figcaption class="src">Series Buffalo, Dec 10, 2026</figcaption></figure>
+<figure class="card"><blockquote>"Another engineer is expected to join the company in February, with plans to build out the company's engineering team in Buffalo over time."</blockquote><figcaption class="src">Series Buffalo, Dec 10, 2026</figcaption></figure>
+</div></div>
+
+<div class="note">To be fair: you already have a live platform, an engineer on board and a second joining. This is not a from-scratch build. It is a lot to ship for a small team in one year, which is where extra capacity helps.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How the platform works today</h2>
+<span class="flowlabel">Based on public press and the public website, not on radEmploy's internal data.</span>
+<p class="ftitle">Employers</p>
+<ol class="flow f5">
+<li><span class="n">1</span><span class="t">Creates an employer account</span></li>
+<li><span class="n">2</span><span class="t">Searches credentialed candidates</span></li>
+<li><span class="n">3</span><span class="t">Submits a hiring request</span><span class="press">Requests grow with every new hospital</span></li>
+<li><span class="n">4</span><span class="t">Recruiting support follows up</span></li>
+<li><span class="n">5</span><span class="t">Interviews and hires</span></li>
+</ol>
+<p class="ftitle">Imaging professionals</p>
+<ol class="flow f4">
+<li><span class="n">1</span><span class="t">Builds a profile</span></li>
+<li><span class="n">2</span><span class="t">Gets credentials verified</span><span class="press">Verification grows with every new member, 50,000+ and counting</span></li>
+<li><span class="n">3</span><span class="t">Gets AI matched</span></li>
+<li><span class="n">4</span><span class="t">Interviews on their schedule</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<p class="lead">Extra engineering capacity next to your team, so the employer platform scales and the mobile app ships sooner.</p>
+<div class="grid g3">
+<div class="card fix"><h3>An employer platform that scales</h3>
+<p class="pf p"><b>Need</b> Hospitals and imaging centers track every hire themselves, without waiting on email.</p>
+<p class="pf f"><b>Build</b> A hiring pipeline board per employer (requested, scheduled, interviewed, offer), saved searches and alerts, team seats for multi-site health systems, a request status tracker, and reporting for hospitals.</p></div>
+<div class="card fix"><h3>A mobile app for imaging professionals</h3>
+<p class="pf p"><b>Need</b> Technologists live on their phones between shifts.</p>
+<p class="pf f"><b>Build</b> iOS and Android apps for profile, credential upload and verification status, push alerts for matches by modality, availability and interview booking.</p></div>
+<div class="card fix"><h3>A credential and data layer you can trust</h3>
+<p class="pf p"><b>Need</b> Verification and matching keep up as membership grows.</p>
+<p class="pf f"><b>Build</b> A verification workflow with clear states, a partner portal for schools, data pipelines that keep matching fresh, and automated tests so every release is safe.</p></div>
+</div>
+<p class="closing">We would work next to your engineers as a whole-project team, built on your stack, shipped every week.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All people, jobs and numbers are sample data, not real radEmploy data.</p>
+<div class="dtabs" role="tablist" aria-label="Demo screens">
+<button role="tab" id="tab-emp" aria-selected="true" aria-controls="pane-emp">Employer</button>
+<button role="tab" id="tab-pro" aria-selected="false" aria-controls="pane-pro" tabindex="-1">Imaging pro, mobile</button>
+</div>
+
+<div class="pane" id="pane-emp" role="tabpanel" aria-labelledby="tab-emp">
+<div class="panel" role="region" aria-label="Employer demo, sample data">
+<div class="ptop"><h3>Find candidates <span class="sample">SAMPLE DATA</span></h3><button class="linkbtn" id="resetEmp" aria-label="Reset employer demo">Reset demo</button></div>
+<div class="filters">
+<div><span class="lbl" id="l-mod">Modality</span><div class="chips" role="group" aria-labelledby="l-mod" id="mods">
+<button class="chip" aria-pressed="false" data-m="MRI">MRI</button>
+<button class="chip" aria-pressed="false" data-m="CT">CT</button>
+<button class="chip" aria-pressed="false" data-m="X-ray">X-ray</button>
+<button class="chip" aria-pressed="false" data-m="Mammography">Mammography</button>
+<button class="chip" aria-pressed="false" data-m="Ultrasound">Ultrasound</button>
+</div></div>
+<div><label class="lbl" for="st">State</label><select id="st" aria-label="State, sample"><option value="">Any state</option><option>New York</option><option>New Jersey</option><option>Pennsylvania</option><option>Connecticut</option><option>Massachusetts</option></select></div>
+<div class="swrow"><button class="sw" role="switch" aria-checked="false" id="ver" aria-labelledby="l-ver"></button><span id="l-ver">Credentials verified only</span></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="cands" id="cands"></div>
+<div class="pipe-h"><h4>Hiring pipeline</h4><div class="ctrs" aria-live="polite" id="ctrs"></div></div>
+<div class="pipe" id="pipe"></div>
+</div>
+</div>
+
+<div class="pane" id="pane-pro" role="tabpanel" aria-labelledby="tab-pro" hidden>
+<div class="phone" role="region" aria-label="Imaging professional mobile demo, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA</div>
+<div class="screen">
+<p class="hello">Hi Dana (sample)</p>
+<div class="cred">
+<div class="row"><b>Credential status</b><span id="credState" class="v n" role="status" aria-live="polite">Not started</span></div>
+<div class="steps3" aria-hidden="true"><span id="s1">Not started</span><span id="s2">Pending</span><span id="s3">Verified</span></div>
+<button class="btn pri full" id="upload" aria-label="Upload credential, demo">Upload credential (demo)</button>
+</div>
+<p style="font-weight:700;margin:16px 0 0">Your matches (sample)</p>
+<div id="jobs"></div>
+<p style="text-align:center;margin:16px 0 0"><button class="linkbtn" id="resetPro" aria-label="Reset mobile demo">Reset demo</button></p>
+</div>
+<div class="sheet-bg" id="sheetBg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" id="sheet"></div></div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not radEmploy's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap you could start next week</h2>
+<p class="lead">Employers first, then mobile, then the verification work that keeps up with growth.</p>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 to 3</span><h3>Employer platform</h3><p>The hiring pipeline, saved searches and alerts, and reporting.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 4 to 8</span><h3>Mobile app for imaging professionals</h3><p>Profile, credential status, match alerts and interview booking, in a beta your community can try.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 9 and on</span><h3>Verification and scale</h3><p>Credential verification automation, the school partner portal, and a regression test suite.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#99d1da">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your engineers, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=radEmploy%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on public press and radEmploy's public website, checked December 14, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+
+var CANDS=[
+ {id:1,ini:"JR",mod:"MRI",yrs:7,st:"New York",ver:true},
+ {id:2,ini:"AM",mod:"CT",yrs:4,st:"New York",ver:true},
+ {id:3,ini:"KL",mod:"X-ray",yrs:2,st:"New Jersey",ver:false},
+ {id:4,ini:"TS",mod:"Mammography",yrs:11,st:"Pennsylvania",ver:true},
+ {id:5,ini:"PB",mod:"Ultrasound",yrs:5,st:"Connecticut",ver:false},
+ {id:6,ini:"DW",mod:"MRI",yrs:3,st:"Massachusetts",ver:true},
+ {id:7,ini:"NC",mod:"CT",yrs:9,st:"Pennsylvania",ver:false},
+ {id:8,ini:"RH",mod:"X-ray",yrs:6,st:"New York",ver:true}
+];
+var COLS=["Requested","Scheduled","Interviewed","Offer"];
+var E;function resetE(){E={mods:[],st:"",ver:false,pipe:{}}}
+resetE();
+function renderE(){
+ document.querySelectorAll("#mods .chip").forEach(function(b){b.setAttribute("aria-pressed",E.mods.indexOf(b.dataset.m)>-1)});
+ $("st").value=E.st;$("ver").setAttribute("aria-checked",E.ver);
+ var r=CANDS.filter(function(c){return (!E.mods.length||E.mods.indexOf(c.mod)>-1)&&(!E.st||c.st===E.st)&&(!E.ver||c.ver)});
+ $("count").textContent=r.length+" of "+CANDS.length+" sample candidates";
+ $("cands").innerHTML=r.length?r.map(function(c){var inP=E.pipe[c.id]!==undefined;
+  return '<div class="cand"><div class="row"><span class="ini" aria-hidden="true">'+c.ini+'</span><span><b>'+c.ini+', '+c.mod+'</b><small>'+c.yrs+' years, '+c.st+'</small></span></div><span class="v '+(c.ver?'y">✓ Credentials verified':'n">Not yet verified')+'</span><button class="btn sm req" data-id="'+c.id+'" '+(inP?'disabled':'')+' aria-label="Request interview with '+c.ini+'">'+(inP?'In pipeline':'Request interview')+'</button></div>'}).join("")
+  :'<div class="empty">No sample candidates match these filters. Try another modality or state, or turn off "Credentials verified only".</div>';
+ $("cands").querySelectorAll(".req").forEach(function(b){b.onclick=function(){E.pipe[+b.dataset.id]=0;renderE();toast("Interview requested (demo)")}});
+ var counts=COLS.map(function(_,i){return Object.keys(E.pipe).filter(function(k){return E.pipe[k]===i}).length});
+ $("ctrs").innerHTML=COLS.map(function(c,i){return '<span class="ctr">'+c+'<b>'+counts[i]+'</b></span>'}).join("");
+ $("pipe").innerHTML=COLS.map(function(col,i){
+  var items=CANDS.filter(function(c){return E.pipe[c.id]===i});
+  return '<div class="col"><h5>'+col+'</h5>'+(items.length?items.map(function(c){return '<div class="pc'+(i===3?' offer':'')+'"><span><b>'+c.ini+'</b> '+c.mod+'</span>'+(i<3?'<button class="btn sm adv" data-id="'+c.id+'" aria-label="Move '+c.ini+' to '+COLS[i+1]+'">'+COLS[i+1]+' →</button>':'<span>✓</span>')+'</div>'}).join(""):'<span class="hint">'+(i===0?'Request an interview above':'Empty')+'</span>')+'</div>'}).join("");
+ $("pipe").querySelectorAll(".adv").forEach(function(b){b.onclick=function(){var id=+b.dataset.id;E.pipe[id]++;renderE();var n=document.querySelector('#pipe .adv[data-id="'+id+'"]');n&&n.focus()}});
+}
+document.querySelectorAll("#mods .chip").forEach(function(b){b.onclick=function(){var m=b.dataset.m,i=E.mods.indexOf(m);if(i>-1)E.mods.splice(i,1);else E.mods.push(m);renderE()}});
+$("st").onchange=function(){E.st=this.value;renderE()};
+$("ver").onclick=function(){E.ver=!E.ver;renderE()};
+$("resetEmp").onclick=function(){resetE();renderE();toast("Demo reset")};
+
+var JOBS=[
+ {t:"MRI Technologist",org:"Sample Medical Center",city:"Buffalo, NY",m:"MRI"},
+ {t:"CT Technologist, nights",org:"Sample Imaging Group",city:"Rochester, NY",m:"CT"},
+ {t:"MRI Technologist, per diem",org:"Sample Health",city:"Albany, NY",m:"MRI"}
+];
+var SLOTS=["Mon 9:00 AM","Tue 1:30 PM","Wed 4:00 PM","Thu 11:00 AM"];
+var M,run=0;
+function resetM(){run++;M={cred:0,booked:{}}}
+resetM();
+function renderM(){
+ var names=["Not started","Pending","Verified"];
+ var cs=$("credState");cs.textContent=M.cred===2?"✓ Verified":names[M.cred];cs.className="v "+(M.cred===2?"y":"n");
+ if(M.cred===1)cs.innerHTML='Pending<span class="spin" aria-hidden="true"></span>';
+ ["s1","s2","s3"].forEach(function(id,i){$(id).className=i<M.cred||(i===2&&M.cred===2)?"ok":(i===M.cred?"on":"")});
+ $("upload").disabled=M.cred>0;$("upload").textContent=M.cred===0?"Upload credential (demo)":(M.cred===1?"Checking your credential...":"Credential verified");
+ $("jobs").innerHTML=JOBS.map(function(j,i){return '<button class="job" data-i="'+i+'" aria-label="'+j.t+', '+j.city+', open interview times"><span class="row"><b>'+j.t+'</b><span class="match">Match</span></span><small>'+j.org+', '+j.city+'</small><small>'+j.m+'</small>'+(M.booked[i]?'<span class="booked">Interview booked: '+M.booked[i]+' (demo)</span>':'')+'</button>'}).join("");
+ $("jobs").querySelectorAll(".job").forEach(function(b){b.onclick=function(){openSlots(+b.dataset.i,b)}});
+}
+$("upload").onclick=function(){var r=run;M.cred=1;renderM();setTimeout(function(){if(r!==run)return;M.cred=2;renderM()},2000)};
+var lastFocus;
+function openSlots(i,from){
+ lastFocus=from;var j=JOBS[i];
+ $("sheet").innerHTML='<button class="x" id="shClose" aria-label="Close">×</button><h3 id="sh-t">'+j.t+'</h3><div style="font-size:.82rem;color:var(--mute)">'+j.org+', '+j.city+'. Pick a time (sample).</div><div class="slots" role="group" aria-label="Interview times">'+SLOTS.map(function(s){return '<button data-s="'+s+'">'+s+'</button>'}).join("")+'</div><div id="slotDone"></div>';
+ $("sheetBg").hidden=false;$("shClose").onclick=closeSheet;
+ $("sheet").querySelectorAll(".slots button").forEach(function(b){b.onclick=function(){M.booked[i]=b.dataset.s;$("slotDone").innerHTML='<div class="ok" role="status">✓ Interview booked (demo)<br><span style="font-weight:500">'+b.dataset.s+'</span></div>';renderM();$("shClose").focus()}});
+ $("sheet").querySelector(".slots button").focus();
+}
+function closeSheet(){if($("sheetBg").hidden)return;$("sheetBg").hidden=true;if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus()}
+$("sheetBg").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+$("resetPro").onclick=function(){resetM();closeSheet();renderM();toast("Demo reset")};
+
+var tabs=[$("tab-emp"),$("tab-pro")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j});closeSheet()}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+renderE();renderM();
+})();
+</script>
+</body>
+</html>
