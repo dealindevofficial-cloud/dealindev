@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Freebuff: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for Freebuff, based on what users report publicly.">
+<meta property="og:title" content="Freebuff: a proposal from DealinDev">
+<meta property="og:description" content="Client apps that stay smooth as usage grows.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#2563eb;--accent-ink:#1d4ed8;--accent-soft:#eaf1fe;--ink:#111827;--mute:#4b5563;--line:#e5e7eb;--bg:#f6f7f9;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a4b00;--amberbg:#fff1d6;--green:#1a7f37;--greenbg:#e8f6ec;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#cbd2dc}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-ink)}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:var(--bg);border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.stat{font-weight:700;margin:0 0 14px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#374151}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #cbd2dc;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#cbd2dc}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--red);background:var(--redbg);border-radius:10px;padding:6px 9px}
+.press i{font-style:normal;display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:66px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--red)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dctl{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;font-size:.86rem;padding:7px 14px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true],.seg button[aria-checked=true]{background:var(--accent);color:#fff}
+.seg.ba button[aria-checked=true].b{background:#6b7280}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;background:#fff;border:10px solid #111827;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column;height:700px;transition:max-width .2s}
+.phone.desk{max-width:760px;border-radius:18px;border-width:8px;height:620px}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e5e7eb}
+.desk .notch{justify-content:flex-start;padding-left:12px;gap:6px}.desk .notch i{width:10px;height:10px;border-radius:50%;background:#e5e7eb}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.ptabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
+.ptabs button{flex:1;border:0;background:none;font:inherit;font-size:.8rem;font-weight:600;padding:10px 4px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent}
+.ptabs button[aria-selected=true]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;padding:12px}
+.pane[hidden]{display:none!important}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px}
+.msg{font-size:.86rem;padding:9px 12px;border-radius:14px;max-width:85%;line-height:1.45}
+.msg.bot{background:var(--bg);align-self:flex-start}
+.msg.me{background:var(--accent);color:#fff;align-self:flex-end}
+.photo{width:120px;height:84px;border-radius:10px;background:linear-gradient(135deg,#93c5fd,#2563eb 60%,#1e3a8a);display:block}
+.sent{display:block;font-size:.72rem;font-weight:700;color:var(--green);background:var(--greenbg);border-radius:99px;padding:1px 8px;margin-top:6px;width:fit-content}
+.thumbrow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.thumb{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#93c5fd,#2563eb 60%,#1e3a8a);flex:none}
+.prog{height:6px;background:var(--bg);border-radius:99px;overflow:hidden;flex:1}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+.prog.run i{animation:fill 1s linear forwards}
+.prog.slow i{animation:fill 1.5s linear forwards}
+@keyframes fill{to{width:100%}}
+.plabel{font-size:.74rem;color:var(--mute)}
+.compose{flex:none;display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.compose input{flex:1;min-width:0;font:inherit;font-size:.86rem;padding:9px 10px;border:1px solid #cbd2dc;border-radius:12px}
+.send{border:0;border-radius:12px;font:inherit;font-weight:700;font-size:.84rem;padding:9px 14px;background:var(--accent);color:#fff;cursor:pointer}
+.send.off{background:#d1d5db;color:#6b7280;cursor:not-allowed}
+.issue{font-size:.76rem;font-weight:600;color:var(--red);background:var(--redbg);border-radius:10px;padding:6px 9px;margin:6px 0 0}
+.good{font-size:.76rem;font-weight:600;color:var(--green);background:var(--greenbg);border-radius:10px;padding:6px 9px;margin:6px 0 0}
+.meters{flex:none;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.meter{font-size:.74rem;background:var(--bg);border-radius:10px;padding:5px 9px;color:var(--mute)}
+.meter b{color:var(--ink);font-variant-numeric:tabular-nums}
+.meter.warm b{color:var(--amber)}.meter.hot b{color:var(--red)}.meter.ok b{color:var(--green)}
+.stut{animation:stut .25s}
+@keyframes stut{0%,100%{transform:none}30%{transform:translateY(3px)}60%{transform:translateY(-2px)}}
+.jump{position:sticky;bottom:0;align-self:center;font-size:.76rem}
+.big-n{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
+.tokbar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.tokbar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.tokbar i.full{background:var(--red)}
+.loop{border:1px solid #f5c2bd;background:var(--redbg);color:var(--red);border-radius:12px;padding:12px;margin-top:10px;font-weight:700;font-size:.9rem}
+.loop .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--red);border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+details.sum{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.86rem;background:var(--greenbg)}
+details.sum summary{cursor:pointer;font-weight:700;color:var(--green)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#bfd3fb)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#bfd3fb)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#0f1b3d;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#d3defa;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#d3defa}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.ptabs button{font-size:.74rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=Freebuff%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Freebuff: client apps that stay smooth as usage grows</h1>
+<p class="sub">A short proposal from DealinDev, based on what users report publicly.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What users report</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What users are reporting</h2>
+<p class="lead">Taken word for word from public GitHub issue titles and public App Store reviews. Reporter names removed.</p>
+
+<div class="group"><span class="gtag">Fresh iOS and desktop bugs, Dec 11 to 15, 2026</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"iOS: attaching any photo leaves the send button greyed out and the message cannot be sent"</blockquote><figcaption class="src">GitHub issue title, Dec 11, 2026</figcaption></figure>
+<figure class="card"><blockquote>"Desktop App Automatically Compacts at 300K Tokens, Causing Endless Loops and Making the Product Unusable"</blockquote><figcaption class="src">GitHub issue title, Dec 13, 2026</figcaption></figure>
+<figure class="card"><blockquote>"iPhone app: Code chat lags and heats the phone while a long reply streams"</blockquote><figcaption class="src">GitHub issue title, Dec 15, 2026</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">App Store reviews, late November 2026</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"There is a lot of lag during scrolling chats and even writing new prompts."</blockquote><figcaption class="src">App Store, Nov 24, 2026, 3 stars</figcaption></figure>
+<figure class="card"><blockquote>"it works but then dosent work"</blockquote><figcaption class="src">App Store, Nov 25, 2026, 1 star</figcaption></figure>
+</div></div>
+
+<div class="group"><span class="gtag">An earlier outage report, Dec 2, 2026</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Today, Freebuff suddenly stopped working on my Windows PC. Both the desktop application and the website fail to connect."</blockquote><figcaption class="src">GitHub issue #1791, Dec 2, 2026</figcaption></figure>
+</div></div>
+
+<p class="stat">About 40 bug issues were filed on the public tracker from Dec 7 to 16, 2026.</p>
+<div class="note">To be fair: public bug trackers fill up fastest when a product is growing quickly, and a title is one report, not a verdict. Some of these may already be fixed. The pattern worth a look is on the client side: attachments, long streaming replies, scrolling and sessions, the places a user feels the product every day.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>Where users hit friction today</h2>
+<span class="flowlabel">Based on public bug reports, not on Freebuff's internal data. Some may already be fixed.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Opens Freebuff on iPhone, desktop or web</span></li>
+<li><span class="n">2</span><span class="t">Attaches a photo or file</span><span class="press"><i>Friction</i>Send button stays greyed out after attaching a photo (GitHub, Dec 11)</span></li>
+<li><span class="n">3</span><span class="t">Sends a prompt</span></li>
+<li><span class="n">4</span><span class="t">Watches a long reply stream</span><span class="press"><i>Friction</i>Code chat lags and heats the phone while a long reply streams (GitHub, Dec 15)</span></li>
+<li><span class="n">5</span><span class="t">Keeps working in a long session</span><span class="press"><i>Friction</i>Desktop app compacts automatically at 300K tokens, causing endless loops (GitHub, Dec 13)</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<div class="grid g3">
+<div class="card fix"><h3>Attachments and sending that always work on iOS</h3>
+<p class="pf p"><b>Problem</b> After attaching a photo, the message cannot be sent.</p>
+<p class="pf f"><b>Fix</b> An attachment pipeline that enables send as soon as the upload is ready, a visible upload progress state, a clear retry if an upload fails, and UI tests on attach and send for photos and files.</p></div>
+<div class="card fix"><h3>Smooth streaming on the phone</h3>
+<p class="pf p"><b>Problem</b> Long replies lag the chat and heat the phone.</p>
+<p class="pf f"><b>Fix</b> Batched rendering of streamed tokens, virtualized chat lists so scrolling stays light, less work on the main thread, and performance budgets checked on older iPhones before each release.</p></div>
+<div class="card fix"><h3>Sessions that recover cleanly</h3>
+<p class="pf p"><b>Problem</b> Long sessions can loop on compaction or lose their connection.</p>
+<p class="pf f"><b>Fix</b> Compaction that runs once, shows progress and stops on failure instead of looping, session health monitoring with alerts, and a clear reconnect state when the desktop app or website loses its connection.</p></div>
+</div>
+<p class="closing">We would work next to your engineers as extra capacity on the client apps, built on your stack, shipped weekly, so your core team stays on models and ads.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All messages and numbers are sample data, not real Freebuff screens.</p>
+<div class="dctl">
+<div class="seg ba" role="radiogroup" aria-label="Before or after the fix"><button class="b" role="radio" aria-checked="true" id="mBefore">Before</button><button role="radio" aria-checked="false" id="mAfter">After</button></div>
+<div class="seg" role="group" aria-label="Client"><button aria-pressed="true" data-c="iphone" class="cl">iPhone</button><button aria-pressed="false" data-c="desktop" class="cl">Desktop</button></div>
+<button class="linkbtn" id="reset" aria-label="Reset demo">Reset demo</button>
+</div>
+
+<div class="phone" id="frame" role="region" aria-label="Freebuff mock, sample data">
+<div class="notch"><i></i><i class="d2" hidden></i><i class="d3" hidden></i></div>
+<div class="samplebar" id="sbar">SAMPLE DATA, BEFORE</div>
+<div class="ptabs" role="tablist" aria-label="Demo screens">
+<button role="tab" id="t-att" aria-selected="true" aria-controls="p-att">Attach a photo</button>
+<button role="tab" id="t-str" aria-selected="false" aria-controls="p-str" tabindex="-1">Streaming reply</button>
+<button role="tab" id="t-ses" aria-selected="false" aria-controls="p-ses" tabindex="-1">Long session</button>
+</div>
+<div class="screen">
+
+<div class="pane" id="p-att" role="tabpanel" aria-labelledby="t-att">
+<div class="chat" id="attChat"></div>
+<div id="attState"></div>
+<div class="compose">
+<button class="btn sm" id="attach" aria-label="Attach photo, demo">Attach photo (demo)</button>
+<input aria-label="Message, sample" value="What is in this photo?" id="attIn">
+<button class="send off" id="send" aria-label="Send message">Send</button>
+</div>
+</div>
+
+<div class="pane" id="p-str" role="tabpanel" aria-labelledby="t-str" hidden>
+<div class="meters" aria-live="polite"><span class="meter" id="heat">Phone heat (sample): <b>Normal</b></span><span class="meter" id="fps">Scroll FPS (sample): <b>60</b></span></div>
+<div class="chat" id="strChat" tabindex="0" aria-label="Streaming reply, sample"></div>
+<button class="btn sm jump" id="jump" hidden aria-label="Auto-scroll paused, jump to latest">Auto-scroll paused. Jump to latest</button>
+<div class="compose"><button class="btn pri full" id="stream" aria-label="Stream a long reply, sample">Stream a long reply (sample)</button></div>
+</div>
+
+<div class="pane" id="p-ses" role="tabpanel" aria-labelledby="t-ses" hidden>
+<div class="chat">
+<p class="plabel" style="margin:0">Session context (sample)</p>
+<p class="big-n" id="tok" aria-live="polite"></p>
+<div class="tokbar"><i id="tokbar"></i></div>
+<p class="plabel" style="margin:0">Compaction point: 300K tokens (sample)</p>
+<div id="sesState" aria-live="polite"></div>
+</div>
+<div class="compose"><button class="btn pri full" id="cont" aria-label="Continue session, demo">Continue session (demo)</button></div>
+</div>
+
+</div>
+</div>
+<p class="caption">Mock for illustration. Not Freebuff's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap you could start next week</h2>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 and 2</span><h3>Attachments and sending</h3><p>The iOS attach and send fix, upload states, retries, UI tests.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 3 and 4</span><h3>Smooth streaming</h3><p>Streaming and scroll performance on iPhone, performance budgets, device checks.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 5 and on</span><h3>Sessions that recover</h3><p>Compaction safeguards, reconnect states, client monitoring, and a regression suite so fixes stay fixed.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#bfd3fb">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your engineers, and to hear where we are wrong, or already fixed.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=Freebuff%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on the public GitHub bug tracker and public App Store reviews, checked December 17, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+var D={after:false,client:"iphone",tab:0},run=0,timers=[];
+function later(fn,ms){var r=run;var id=setTimeout(function(){if(r===run)fn()},ms);timers.push(id)}
+function every(fn,ms){var r=run;var id=setInterval(function(){if(r!==run){clearInterval(id);return}fn(id)},ms);timers.push(id);return id}
+function stopAll(){run++;timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
+
+/* attach */
+var A;
+function resetA(){A={att:0,sent:false};$("attChat").innerHTML='<div class="msg bot">Hi, I am Buffy (sample). Send me a photo and I will take a look.</div>'}
+function renderA(){
+ var s=$("send"),ready=A.att===2||(A.att===1&&false);
+ var st="";
+ if(A.att>0&&!A.sent){
+  st='<div class="thumbrow"><span class="thumb" aria-label="Attached photo, sample" role="img"></span>';
+  if(D.after&&A.att===1)st+='<div style="flex:1"><div class="prog run"><i></i></div><span class="plabel">Uploading (sample)</span></div>';
+  else if(D.after&&A.att===2)st+='<span class="plabel" style="color:var(--green);font-weight:700">Ready to send</span>';
+  else st+='<span class="plabel">photo.jpg (sample)</span>';
+  st+='</div>';
+  if(!D.after)st+='<p class="issue">Send button greyed out (as described in the Dec 11 issue)</p>';
+ }
+ $("attState").innerHTML=st;
+ var on=D.after&&A.att===2&&!A.sent;
+ s.className="send"+(on?"":" off");s.setAttribute("aria-disabled",!on);
+ $("attach").disabled=A.att>0&&!A.sent;
+}
+$("attach").onclick=function(){A.att=1;A.sent=false;renderA();if(D.after)later(function(){A.att=2;renderA()},1000)};
+$("send").onclick=function(){
+ if(!(D.after&&A.att===2&&!A.sent)){if(A.att>0&&!D.after)toast("Nothing happens (before)");return}
+ A.sent=true;A.att=0;
+ var c=$("attChat");c.insertAdjacentHTML("beforeend",'<div class="msg me"><span class="photo" role="img" aria-label="Photo, sample"></span><span id="m1"></span><span class="sent">Sent (demo)</span></div>');
+ c.lastChild.querySelector("#m1").textContent=$("attIn").value;c.lastChild.querySelector("#m1").removeAttribute("id");
+ c.scrollTop=c.scrollHeight;renderA();
+};
+
+/* stream */
+var WORDS=("Here is a sample answer to show how a long reply streams. First, we load the project files and read the main component. Then we look at how state flows from the parent into the list. Next, we split the large render into smaller pieces so each update touches less of the screen. After that, we add a simple test for the new behavior and run it on a slower device. Finally, we check that scrolling stays light while the reply keeps arriving, and that the phone stays cool. This text is sample data for the demo only. ").repeat(2).trim().split(" ");
+var S;
+function resetS(){S={on:false,i:0,paused:false};$("strChat").innerHTML='<div class="msg me">Refactor my list screen, please (sample)</div>';setMeters("Normal",60);$("jump").hidden=true;$("stream").disabled=false}
+function setMeters(h,f){
+ $("heat").className="meter "+(h==="Hot"?"hot":h==="Warm"?"warm":"ok");$("heat").querySelector("b").textContent=h;
+ $("fps").className="meter "+(f<40?"hot":f<55?"warm":"ok");$("fps").querySelector("b").textContent=f;
+}
+function atBottom(c){return c.scrollTop+c.clientHeight>=c.scrollHeight-24}
+$("strChat").addEventListener("scroll",function(){if(!S.on)return;var c=this;if(atBottom(c)){S.paused=false;$("jump").hidden=true}else if(D.after&&!S.auto){S.paused=true;$("jump").hidden=false}});
+$("jump").onclick=function(){S.paused=false;$("jump").hidden=true;var c=$("strChat");S.auto=true;c.scrollTop=c.scrollHeight;S.auto=false};
+$("stream").onclick=function(){
+ resetS();S.on=true;$("stream").disabled=true;
+ var c=$("strChat");c.insertAdjacentHTML("beforeend",'<div class="msg bot" id="rep"></div>');var rep=$("rep");rep.removeAttribute("id");
+ function push(n){rep.textContent+=(rep.textContent?" ":"")+WORDS.slice(S.i,S.i+n).join(" ");S.i+=n;if(!S.paused){S.auto=true;c.scrollTop=c.scrollHeight;S.auto=false}}
+ function done(){S.on=false;$("stream").disabled=false;$("stream").textContent="Stream again (sample)"}
+ if(!D.after){
+  var steps=0;every(function(id){
+   steps++;push(14);c.classList.remove("stut");void c.offsetWidth;c.classList.add("stut");
+   setMeters(steps>6?"Hot":steps>2?"Warm":"Normal",Math.max(18,58-steps*5));
+   if(S.i>=WORDS.length){clearInterval(id);done()}
+  },650);
+ }else{
+  every(function(id){push(1);setMeters("Normal",60);if(S.i>=WORDS.length){clearInterval(id);done()}},45);
+ }
+};
+
+/* session */
+var T;
+function resetT(){T={tok:260,state:"",loops:0}}
+function renderT(){
+ $("tok").textContent=T.tok+"K tokens";var p=Math.min(100,T.tok/300*100);$("tokbar").style.width=p+"%";$("tokbar").className=T.tok>=300?"full":"";
+ var s="";
+ if(T.state==="loop")s='<div class="loop" role="alert"><span class="spin" aria-hidden="true"></span>Compacting... <span style="font-weight:500">(attempt '+T.loops+')</span></div><p class="issue">Endless loop (as described in the Dec 13 issue)</p>';
+ if(T.state==="compacting")s='<div style="margin-top:10px"><div class="prog slow"><i></i></div><span class="plabel">Compacting once, keeping a summary (sample)</span></div>';
+ if(T.state==="done")s='<p class="good">Compacted once. Session continues (sample)</p><details class="sum"><summary>Session summary (sample)</summary><p style="margin:6px 0 0">Goal: refactor the list screen. Done: split the render, added tests. Next: check scroll on older phones. Files: ListScreen, useList, list.test (sample).</p></details>';
+ $("sesState").innerHTML=s;
+ $("cont").disabled=T.state==="loop"||T.state==="compacting"||T.busy;
+}
+$("cont").onclick=function(){
+ T.busy=true;var target=T.tok+20;renderT();
+ every(function(id){
+  T.tok+=5;renderT();
+  if(T.tok>=300&&T.state!=="done"){clearInterval(id);T.busy=false;hit();return}
+  if(T.tok>=target){clearInterval(id);T.busy=false;renderT()}
+ },200);
+};
+function hit(){
+ if(!D.after){T.state="loop";T.loops=1;renderT();every(function(){T.loops++;renderT()},900)}
+ else{T.state="compacting";renderT();later(function(){T.tok=42;T.state="done";renderT();toast("Compacted once (demo)")},1500)}
+}
+
+/* shell */
+function resetAll(){stopAll();resetA();resetS();resetT();$("stream").textContent="Stream a long reply (sample)";renderA();renderT()}
+function renderShell(){
+ $("mBefore").setAttribute("aria-checked",!D.after);$("mAfter").setAttribute("aria-checked",D.after);
+ document.querySelectorAll(".cl").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===D.client)});
+ var desk=D.client==="desktop";$("frame").classList.toggle("desk",desk);
+ document.querySelectorAll(".notch .d2,.notch .d3").forEach(function(i){i.hidden=!desk});
+ $("sbar").textContent="SAMPLE DATA, "+(desk?"DESKTOP, ":"IPHONE, ")+(D.after?"AFTER":"BEFORE");
+}
+$("mBefore").onclick=function(){D.after=false;resetAll();renderShell()};
+$("mAfter").onclick=function(){D.after=true;resetAll();renderShell()};
+document.querySelectorAll(".cl").forEach(function(b){b.onclick=function(){D.client=b.dataset.c;resetAll();renderShell()}});
+$("reset").onclick=function(){resetAll();renderShell();toast("Demo reset")};
+var tabs=[$("t-att"),$("t-str"),$("t-ses")];
+function selTab(i){D.tab=i;tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){var n=e.key==="ArrowRight"?(i+1)%3:e.key==="ArrowLeft"?(i+2)%3:-1;if(n>-1){selTab(n);tabs[n].focus()}}});
+resetAll();renderShell();
+})();
+</script>
+</body>
+</html>

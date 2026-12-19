@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { source: "/p/fight-app-ud1y", destination: "/proposals/fight-app-ud1y.html" },
       { source: "/p/rademploy-2knh", destination: "/proposals/rademploy-2knh.html" },
       { source: "/p/pure-zp94", destination: "/proposals/pure-zp94.html" },
+      { source: "/p/freebuff-k7m2", destination: "/proposals/freebuff-k7m2.html" },
     ];
   },
   async headers() {
