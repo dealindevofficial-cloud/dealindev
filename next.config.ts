@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       { source: "/p/pure-zp94", destination: "/proposals/pure-zp94.html" },
       { source: "/p/freebuff-k7m2", destination: "/proposals/freebuff-k7m2.html" },
       { source: "/p/wally-health-p4x9", destination: "/proposals/wally-health-p4x9.html" },
+      { source: "/p/aside-r3n8", destination: "/proposals/aside-r3n8.html" },
     ];
   },
   async headers() {

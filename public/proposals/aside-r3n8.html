@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aside: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for Aside, based on what Aside shares publicly.">
+<meta property="og:title" content="Aside: a proposal from DealinDev">
+<meta property="og:description" content="A stable desktop service, and Aside on mobile.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#4f46e5;--accent-ink:#4338ca;--accent-soft:#eef0fe;--ink:#14142b;--mute:#4f5165;--line:#e5e6ef;--bg:#f6f6fa;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a4b00;--amberbg:#fff1d6;--green:#1a7f37;--greenbg:#e8f6ec;--blue:#1d4ed8;--bluebg:#e8f0fe;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#cbcde0}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-ink)}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[hidden]{display:none}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.gtag.g{color:var(--green);background:var(--greenbg)}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+.green figure.card{background:var(--greenbg);border-color:#cfe9d7}
+.green blockquote{border-left-color:var(--green)}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.stat{font-weight:700;margin:0 0 14px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#34364a}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #cbcde0;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#cbcde0}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;border-radius:10px;padding:6px 9px}
+.press.amb{color:var(--amber);background:var(--amberbg)}.press.blu{color:var(--blue);background:var(--bluebg)}
+.press i{font-style:normal;display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dtabs{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.dtabs [role=tab]{border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.dtabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane[hidden]{display:none}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;font:inherit;font-weight:600;font-size:.84rem;padding:6px 14px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.seg button[aria-checked=true]{background:var(--accent);color:#fff}
+.seg button[aria-checked=true].b{background:#5d5f73}
+.win{max-width:820px;margin:0 auto;background:#fff;border:1px solid #d6d8e6;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.3)}
+.wbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#d6d8e6;flex:none}
+.wbar .url{flex:1;margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:.76rem;color:var(--mute);padding:3px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wbody{padding:18px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:760px){.wbody{grid-template-columns:1fr}}
+.sample{font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:2px 9px;border-radius:99px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.task{font-weight:600;font-size:.95rem;margin:12px 0 8px}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s linear}
+.bar.reset i{transition:none}
+.pct{font-size:.8rem;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.status{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;padding:10px 12px;border-radius:12px;background:var(--bg);margin-top:12px}
+.status .d{width:10px;height:10px;border-radius:50%;background:#9a9cb0;flex:none}
+.status.run .d{background:var(--green)}.status.rst{background:var(--amberbg);color:var(--amber)}.status.rst .d{background:var(--amber);animation:bl .6s infinite}
+.status.rec{background:var(--greenbg);color:var(--green)}.status.rec .d{background:var(--green)}
+@keyframes bl{50%{opacity:.2}}
+.issue{font-size:.78rem;font-weight:600;color:var(--red);background:var(--redbg);border-radius:10px;padding:7px 10px;margin:10px 0 0}
+.good{font-size:.8rem;font-weight:600;color:var(--green);background:var(--greenbg);border-radius:10px;padding:8px 10px;margin:10px 0 0}
+.side{background:var(--bg);border-radius:12px;padding:14px;font-size:.86rem}
+.side h4{margin:0 0 8px;font-size:.9rem}
+.report{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:.8rem}
+.report b{display:block;color:var(--green)}
+.log{list-style:none;margin:0;padding:0;font-size:.78rem;color:var(--mute);max-height:150px;overflow-y:auto}
+.log li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;background:#fff;border:10px solid #14142b;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column;height:700px}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e5e6ef}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.screen{flex:1;overflow-y:auto;padding:14px}
+.notif{position:absolute;left:10px;right:10px;top:30px;background:#14142b;color:#fff;border-radius:16px;padding:10px 14px;font-size:.84rem;z-index:4;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.notif[hidden]{display:none}
+.notif b{display:block}
+.lbl{display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.ask{display:flex;gap:6px}
+.ask input{flex:1;min-width:0;font:inherit;font-size:.88rem;padding:9px 10px;border:1px solid #cbcde0;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:6px 10px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.tcard{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.tcard h3{margin:0 0 2px;font-size:.95rem}
+.tst{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}
+.tst.done{background:var(--greenbg);color:var(--green)}.tst.stop{background:var(--redbg);color:var(--red)}.tst.wait{background:var(--amberbg);color:var(--amber)}
+.tabrow{margin-top:8px;font-size:.8rem}
+.tabrow .nm{display:flex;justify-content:space-between;gap:6px;margin-bottom:3px}
+.tabrow .bar{height:6px}
+.approve{background:var(--amberbg);border-radius:12px;padding:10px;margin-top:10px;font-size:.86rem;font-weight:600;color:var(--amber)}
+.approve .row{margin-top:8px}
+.muted{font-size:.78rem;color:var(--mute);margin:8px 0 0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#14142b;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#c4c1f7)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#c4c1f7)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#1b1847;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#d9d8f7;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#d9d8f7}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.wbody{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=Aside%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Aside: a stable desktop service, and Aside on mobile</h1>
+<p class="sub">A short proposal from DealinDev, based on what Aside shares publicly.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from Aside's own public help center and announcement.</p>
+
+<div class="group"><span class="gtag">From Aside's own troubleshooting page</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"the local service restarts every 10 to 30 seconds"</blockquote><figcaption class="src">Aside help center, troubleshooting, checked Dec 17, 2026</figcaption></figure>
+</div></div>
+
+<div class="group green"><span class="gtag g">Where Aside is heading</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Coming in the next couple of weeks: the mobile app"</blockquote><figcaption class="src">Aside announcement, Dec 2026</figcaption></figure>
+</div></div>
+
+<p class="stat">Team of 8. More than 250,000 people use Aside.</p>
+<div class="note">To be fair: documenting a restart loop in your own help center is good support practice, and Aside 2.0 already made automation up to 8x faster and uses 30% less memory, per your announcement. The help center text may describe a specific case that is already fixed. We read it as a place where extra hands on stability could help, while your team builds mobile.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How a task runs in Aside today</h2>
+<span class="flowlabel">Based on Aside's public pages, not on Aside's internal data.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">User asks Aside to do a task</span></li>
+<li><span class="n">2</span><span class="t">The browser's local service runs the agent</span><span class="press amb"><i>Stability signal</i>Help center: the local service restarts every 10 to 30 seconds (may already be fixed)</span></li>
+<li><span class="n">3</span><span class="t">The agent works across signed-in sites</span></li>
+<li><span class="n">4</span><span class="t">Agent Activity shows the tabs at work</span></li>
+<li><span class="n">5</span><span class="t">The result comes back to the user</span><span class="press blu"><i>Next step</i>Coming next: the mobile app</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<div class="grid g3">
+<div class="card fix"><h3>A local service that stays up</h3>
+<p class="pf p"><b>Need</b> Long tasks finish even when the local service hits a problem.</p>
+<p class="pf f"><b>Build</b> Crash reports from the local service with the cause attached, automatic recovery that keeps the running task's state, a clear status line instead of silent restarts, and regression tests that run long agent sessions.</p></div>
+<div class="card fix"><h3>The Aside mobile app</h3>
+<p class="pf p"><b>Need</b> Users start and follow tasks away from their desk.</p>
+<p class="pf f"><b>Build</b> A companion app that starts tasks, follows Agent Activity live, approves agent steps, and gets notified when a task is done, sharing state with the desktop browser.</p></div>
+<div class="card fix"><h3>Visibility for your team</h3>
+<p class="pf p"><b>Need</b> Your team sees stability issues before users write in.</p>
+<p class="pf f"><b>Build</b> Stability dashboards by app version and platform, alerts on restart loops, and a small in-app report that attaches version and platform automatically.</p></div>
+</div>
+<p class="closing">We would work next to your engineers as extra capacity on mobile and stability, built on your stack, shipped weekly, so your core team stays on the agent itself.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All tasks and numbers are sample data, not real Aside screens.</p>
+<div class="dtabs">
+<div role="tablist" aria-label="Demo screens" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+<button role="tab" id="t-desk" aria-selected="true" aria-controls="p-desk">Desktop service</button>
+<button role="tab" id="t-mob" aria-selected="false" aria-controls="p-mob" tabindex="-1">Mobile companion</button>
+</div>
+<button class="linkbtn" id="reset" aria-label="Reset demo" style="margin-left:8px">Reset demo</button>
+</div>
+
+<div class="pane" id="p-desk" role="tabpanel" aria-labelledby="t-desk">
+<div class="win" role="region" aria-label="Desktop service demo, sample data">
+<div class="wbar"><i></i><i></i><i></i><span class="url">aside, agent workspace (sample)</span></div>
+<div class="wbody">
+<div>
+<div class="row" style="justify-content:space-between">
+<div class="seg" role="radiogroup" aria-label="Before or after the fix"><button class="b" role="radio" aria-checked="true" id="mBefore">Before</button><button role="radio" aria-checked="false" id="mAfter">After</button></div>
+<span class="sample">SAMPLE DATA</span>
+</div>
+<p class="task">Sample task: compare 3 flight options across signed-in sites</p>
+<div class="bar" id="bar"><i id="barI"></i></div>
+<div class="pct" id="pct" aria-live="polite">Not started</div>
+<div class="status" id="status" role="status" aria-live="polite"><span class="d" aria-hidden="true"></span><span>Local service: <b id="stText">Running</b></span></div>
+<div id="dnote"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn pri" id="run" aria-label="Run a sample task">Run a sample task</button>
+<button class="btn" id="crash" aria-label="Simulate a crash" hidden>Simulate a crash</button>
+</div>
+</div>
+<div class="side">
+<h4>Service log (sample)</h4>
+<ul class="log" id="log"><li>Idle</li></ul>
+<div id="report"></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="pane" id="p-mob" role="tabpanel" aria-labelledby="t-mob" hidden>
+<div class="phone" role="region" aria-label="Mobile companion demo, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA</div>
+<div class="notif" id="notif" hidden role="status"><b>Aside</b>Task done (sample)</div>
+<div class="screen">
+<label class="lbl" for="askIn">Ask Aside to</label>
+<div class="ask"><input id="askIn" placeholder="Pick a sample task below" aria-label="Ask Aside to"><button class="btn pri sm" id="start" aria-label="Start task">Start</button></div>
+<div class="chips" role="group" aria-label="Sample tasks">
+<button class="chip tchip" aria-pressed="false">Check my orders</button>
+<button class="chip tchip" aria-pressed="false">Fill this form</button>
+<button class="chip tchip" aria-pressed="false">Compare prices</button>
+</div>
+<div id="tasks"></div>
+<p class="muted" id="mhint">Tasks started here also show in the desktop browser (sample).</p>
+</div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not Aside's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits your mobile launch</h2>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 and 2</span><h3>Stability first</h3><p>Local service crash reports, recovery that keeps task state, restart loop alerts.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 3 to 6</span><h3>The mobile companion</h3><p>Start tasks, live Agent Activity, approvals and done notifications.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 7 and on</span><h3>Visibility and polish</h3><p>Stability dashboards by version, the in-app report, a long-session regression suite, and a clean handover.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#c4c1f7">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your engineers, and to hear where we are wrong, or already fixed.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=Aside%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on Aside's public help center and announcement, checked December 17, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+
+/* desktop */
+var D,drun=0,dtimer=null,after=false;
+function stopD(){drun++;clearInterval(dtimer);dtimer=null}
+function resetD(){stopD();D={p:0,on:false,restarts:0,st:"Running",crashed:false,done:false,failed:false,log:["Idle"]};renderD()}
+function log(m){D.log.push(m);if(D.log.length>12)D.log.shift()}
+function renderD(){
+ $("mBefore").setAttribute("aria-checked",!after);$("mAfter").setAttribute("aria-checked",after);
+ $("barI").style.width=D.p+"%";
+ $("pct").textContent=D.done?"Task done (sample): 3 flight options compared":D.failed?"Task did not finish (sample)":D.on||D.p?Math.round(D.p)+"% (sample)":"Not started";
+ var s=$("status");s.className="status "+(D.st==="Restarting"?"rst":D.st.indexOf("Recovered")===0?"rec":"run");$("stText").textContent=D.st;
+ var n="";
+ if(!after&&D.restarts>0)n='<p class="issue">Local service restart loop (as described in the help center)</p>';
+ if(after&&D.done)n='<p class="good">Task finished without losing progress (sample)</p>';
+ $("dnote").innerHTML=n;
+ $("log").innerHTML=D.log.map(function(l){return "<li>"+l+"</li>"}).join("");$("log").scrollTop=1e4;
+ $("report").innerHTML=after&&D.crashed?'<div class="report" role="status"><b>Crash report sent to your team: version, platform, cause (sample)</b>Version 2.0.3, macOS 15, cause: renderer out of memory (sample)</div>':"";
+ $("run").disabled=D.on;$("run").textContent=D.done||D.failed?"Run again":"Run a sample task";
+ $("crash").hidden=!after;$("crash").disabled=!D.on||D.st==="Restarting";
+}
+function tick(){
+ var r=drun;dtimer=setInterval(function(){
+  if(r!==drun)return;
+  if(D.st==="Restarting")return;
+  D.p=Math.min(100,D.p+3);
+  if(!after&&D.p>=36+D.restarts*6&&D.restarts<3){
+   D.restarts++;D.st="Restarting";log("Local service restarting ("+D.restarts+" of 3, sample)");renderD();
+   setTimeout(function(){if(r!==drun)return;$("bar").classList.add("reset");D.p=0;D.st="Running";log("Service up, task started over");renderD();void $("bar").offsetWidth;$("bar").classList.remove("reset");
+    if(D.restarts>=3){stopD();D.on=false;D.failed=true;D.st="Restarting";log("Still restarting, task lost (sample)");renderD();restartLoop()}
+   },1300);
+   return;
+  }
+  if(D.p>=100){stopD();D.on=false;D.done=true;log("Task done");renderD();toast("Task done (sample)");return}
+  renderD();
+ },160);
+}
+function restartLoop(){var r=drun;dtimer=setInterval(function(){if(r!==drun)return;D.st=D.st==="Restarting"?"Running":"Restarting";renderD()},900)}
+$("run").onclick=function(){var keepAfter=after;resetD();D.on=true;D.log=["Task started (sample)"];renderD();tick()};
+$("crash").onclick=function(){
+ if(!D.on)return;var r=drun;D.st="Restarting";D.crashed=true;log("Crash detected at "+Math.round(D.p)+"%, recovering");renderD();
+ setTimeout(function(){if(r!==drun)return;D.st="Recovered in 2 seconds, task resumed (sample)";log("Recovered, resumed at "+Math.round(D.p)+"%");renderD()},1000);
+};
+$("mBefore").onclick=function(){after=false;resetD()};
+$("mAfter").onclick=function(){after=true;resetD()};
+
+/* mobile */
+var FLOWS={
+ "Check my orders":{tabs:["Sample store A","Sample store B","Sample store C"],ask:"Approve: open the order details?",out:"2 orders arriving this week (sample)"},
+ "Fill this form":{tabs:["Sample form site","Sample email","Sample docs"],ask:"Approve: submit the form?",out:"Form submitted (sample)"},
+ "Compare prices":{tabs:["Sample shop A","Sample shop B","Sample shop C"],ask:"Approve: add the cheapest to cart?",out:"Cheapest option found (sample)"}
+};
+var M,mrun=0,mt=null;
+function resetM(){mrun++;clearInterval(mt);M={task:null,p:[0,0,0],st:"",out:""};$("askIn").value="";document.querySelectorAll(".tchip").forEach(function(c){c.setAttribute("aria-pressed","false")});$("notif").hidden=true;renderM()}
+function renderM(){
+ if(!M.task){$("tasks").innerHTML="";return}
+ var f=FLOWS[M.task]||{tabs:["Sample tab 1","Sample tab 2","Sample tab 3"],ask:"Approve: continue with this step?",out:"Done (sample)"};
+ var lab={run:"Running",wait:"Needs approval",done:"Done",stop:"Stopped"}[M.st];
+ var h='<div class="tcard"><div class="row" style="justify-content:space-between"><h3>'+esc(M.task)+'</h3><span class="tst '+M.st+'">'+lab+'</span></div><span class="lbl" style="margin-top:8px">Agent Activity (sample)</span>'+
+  f.tabs.map(function(t,i){return '<div class="tabrow"><div class="nm"><span>'+t+'</span><span>'+M.p[i]+'%</span></div><div class="bar"><i style="width:'+M.p[i]+'%"></i></div></div>'}).join("");
+ if(M.st==="wait")h+='<div class="approve" role="alertdialog" aria-label="Approval needed">'+f.ask+'<div class="row"><button class="btn pri sm" id="approve" aria-label="Approve step">Approve</button><button class="btn sm" id="stop" aria-label="Stop task">Stop</button></div></div>';
+ else if(M.st==="run")h+='<div class="row" style="margin-top:10px"><button class="btn sm" id="stop" aria-label="Stop task">Stop</button></div>';
+ if(M.st==="done")h+='<p class="good">'+f.out+'</p>';
+ if(M.st==="stop")h+='<p class="issue">Task stopped. Nothing was submitted (sample).</p>';
+ $("tasks").innerHTML=h+'</div>';
+ if($("approve"))$("approve").onclick=function(){M.st="run";M.approved=true;renderM();go()};
+ if($("stop"))$("stop").onclick=function(){mrun++;clearInterval(mt);M.st="stop";renderM();toast("Task stopped (demo)")};
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function go(){
+ var r=++mrun;clearInterval(mt);mt=setInterval(function(){
+  if(r!==mrun)return;
+  for(var i=0;i<3;i++)M.p[i]=Math.min(100,M.p[i]+[25,20,15][i]);
+  if(!M.approved&&M.p[2]>=45){M.p[2]=45;M.st="wait";clearInterval(mt);renderM();$("approve").focus();return}
+  if(M.p.every(function(x){return x>=100})){clearInterval(mt);M.st="done";renderM();$("notif").hidden=false;setTimeout(function(){if(r===mrun)$("notif").hidden=true},3500);return}
+  renderM();
+ },1000);
+}
+document.querySelectorAll(".tchip").forEach(function(c){c.onclick=function(){document.querySelectorAll(".tchip").forEach(function(o){o.setAttribute("aria-pressed",o===c)});$("askIn").value=c.textContent}});
+$("start").onclick=function(){var v=$("askIn").value.trim();if(!v){toast("Pick a sample task first");$("askIn").focus();return}
+ $("notif").hidden=true;M.task=v;M.p=[0,0,0];M.st="run";M.approved=false;renderM();go()};
+$("askIn").addEventListener("keydown",function(e){if(e.key==="Enter")$("start").click()});
+
+$("reset").onclick=function(){after=false;resetD();resetM();toast("Demo reset")};
+var tabs=[$("t-desk"),$("t-mob")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+resetD();resetM();
+})();
+</script>
+</body>
+</html>
