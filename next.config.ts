@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       { source: "/p/chariot-claims-h2w7", destination: "/proposals/chariot-claims-h2w7.html" },
       { source: "/p/facesign-b9d4", destination: "/proposals/facesign-b9d4.html" },
       { source: "/p/bob-m5k3", destination: "/proposals/bob-m5k3.html" },
+      { source: "/p/toutix-y7f2", destination: "/proposals/toutix-y7f2.html" },
     ];
   },
   async headers() {
