@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
       { source: "/p/freebuff-k7m2", destination: "/proposals/freebuff-k7m2.html" },
       { source: "/p/wally-health-p4x9", destination: "/proposals/wally-health-p4x9.html" },
       { source: "/p/aside-r3n8", destination: "/proposals/aside-r3n8.html" },
+      { source: "/p/legion-health-t6q1", destination: "/proposals/legion-health-t6q1.html" },
     ];
   },
   async headers() {
