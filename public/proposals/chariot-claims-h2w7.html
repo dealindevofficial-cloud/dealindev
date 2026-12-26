@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chariot Claims: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for Chariot Claims, based on what is public about Chariot Claims.">
+<meta property="og:title" content="Chariot Claims: a proposal from DealinDev">
+<meta property="og:description" content="A consumer platform that brings people in and keeps them coming back.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#1e3a8a;--accent-ink:#1e3a8a;--accent-soft:#e9eefb;--ink:#111827;--mute:#4b5563;--line:#e3e6ee;--bg:#f5f6fa;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a4b00;--amberbg:#fff1d6;--green:#1a7f37;--greenbg:#e8f6ec;--blue:#1d4ed8;--bluebg:#e8f0fe;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c9cede}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#172e6e}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[hidden]{display:none}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--green);background:var(--greenbg);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+.green figure.card{background:var(--greenbg);border-color:#cfe9d7}
+.green blockquote{border-left-color:var(--green)}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.stat{font-weight:700;margin:0 0 14px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#374151}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #c9cede;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#c9cede}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:10px;padding:6px 9px}
+.press i{font-style:normal;display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dbar{display:flex;justify-content:center;margin-bottom:16px}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;background:#fff;border:10px solid #111827;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column;height:740px}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e3e6ee}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.ptabs{flex:none;display:flex;border-bottom:1px solid var(--line)}
+.ptabs button{flex:1;border:0;background:none;font:inherit;font-size:.78rem;font-weight:600;padding:10px 3px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent}
+.ptabs button[aria-selected=true]{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;padding:12px}
+.pane[hidden]{display:none!important}
+.pane{flex:1;overflow-y:auto;min-height:0}
+.lbl{display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.guide{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.guide h3{margin:0 0 4px;font-size:.95rem}
+.guide p{margin:0 0 8px;font-size:.82rem;color:var(--mute)}
+.quiz{background:var(--bg);border-radius:12px;padding:10px;margin-top:8px}
+.quiz .q{font-size:.86rem;font-weight:600;margin:0 0 8px}
+.quiz .prog{font-size:.72rem;color:var(--mute);margin:0 0 4px}
+.yn{display:flex;gap:6px}
+.yn button{flex:1;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.84rem;padding:8px;border-radius:10px;cursor:pointer}
+.yn button:hover{border-color:var(--accent)}
+.res{font-size:.86rem;font-weight:700;margin:0 0 8px}
+.res.y{color:var(--green)}.res.n{color:var(--mute)}
+.good{font-size:.82rem;font-weight:600;color:var(--green);background:var(--greenbg);border-radius:12px;padding:10px 12px;margin:8px 0 0}
+.case{border:1px solid var(--line);border-radius:14px;padding:12px}
+.case h3{margin:0 0 8px;font-size:.98rem}
+.tl3{list-style:none;margin:0 0 10px;padding:0}
+.tl3 li{position:relative;padding:0 0 10px 22px;font-size:.82rem}
+.tl3 li:before{content:"";position:absolute;left:4px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl3 li:not(:last-child):after{content:"";position:absolute;left:8px;top:18px;bottom:0;width:2px;background:var(--line)}
+.tl3 small{display:block;color:var(--mute);font-size:.72rem}
+.swrow{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:600;margin:6px 0}
+.sw{position:relative;width:44px;height:26px;border-radius:99px;background:#cfd3df;border:0;cursor:pointer;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw[aria-checked=true]{background:var(--accent)}.sw[aria-checked=true]:after{left:21px}
+.qa{list-style:none;margin:8px 0;padding:0}
+.qa li{border-top:1px solid var(--line);padding:8px 0;font-size:.84rem}
+.qa b{display:block}.qa .a{color:var(--mute);font-size:.8rem}
+.pend{font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:1px 8px;border-radius:99px;margin-left:6px}
+.ask{display:flex;gap:6px}
+.ask input,.ref input{flex:1;min-width:0;font:inherit;font-size:.84rem;padding:8px 10px;border:1px solid #c9cede;border-radius:10px}
+.ref{border:1px solid var(--line);border-radius:14px;padding:12px}
+.ref h3{margin:0 0 8px;font-size:.98rem}
+.refrow{display:flex;gap:6px}
+.ctrs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ctr{flex:1;background:var(--bg);border-radius:10px;padding:8px;font-size:.74rem;color:var(--mute);text-align:center}
+.ctr b{display:block;color:var(--ink);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.friends{list-style:none;margin:8px 0 0;padding:0;font-size:.82rem}
+.friends li{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:6px}
+.friends .s{font-size:.72rem;font-weight:700;color:var(--accent-ink)}
+.muted{font-size:.78rem;color:var(--mute);margin:8px 0 0}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#b9c6ec)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#b9c6ec)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#0f1d45;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#d3dcf5;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#d3dcf5}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.ptabs button{font-size:.72rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=Chariot%20Claims%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>Chariot Claims: a consumer platform that brings people in and keeps them coming back</h1>
+<p class="sub">A short proposal from DealinDev, based on what is public about Chariot Claims.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from Chariot Claims' public job post.</p>
+
+<div class="group green"><span class="gtag">A greenfield consumer platform, open to contract</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"This is greenfield community, content, and growth-loop product, and you'll build the team around it."</blockquote><figcaption class="src">Chariot Claims job post, Staff Engineer, Consumer Platform</figcaption></figure>
+<figure class="card"><blockquote>"Full-Time / Contract (Flexible)"</blockquote><figcaption class="src">Chariot Claims job post, Staff Engineer, Consumer Platform</figcaption></figure>
+</div></div>
+
+<p class="stat">4 open Staff Engineer roles: Claims Pipeline &amp; CRM, Consumer Platform, Core Funnel &amp; Payments, Verticalized AI.</p>
+<div class="note">To be clear: this is not a product problem. Chariot is building out engineering across four areas. Since the consumer platform role is listed as open to contract, we could build that one greenfield piece on contract while you hire, next to your engineers.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How a consumer moves through Chariot today</h2>
+<span class="flowlabel">Based on public press and job posts, not on Chariot's internal data.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Consumer finds a relevant action</span><span class="press"><i>Where we could help</i>Growth loop: content, community and referrals that bring the next consumer in</span></li>
+<li><span class="n">2</span><span class="t">Checks if they qualify</span></li>
+<li><span class="n">3</span><span class="t">Submits a claim</span></li>
+<li><span class="n">4</span><span class="t">The claim moves through the law firm network</span></li>
+<li><span class="n">5</span><span class="t">Consumer hears the outcome</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<div class="grid g3">
+<div class="card fix"><h3>Content that helps consumers understand their rights</h3>
+<p class="pf p"><b>Need</b> People find an action only after they understand it applies to them.</p>
+<p class="pf f"><b>Build</b> Clear guides by topic (privacy violations, hidden fees, deceptive subscriptions), a "does this apply to me" quiz, and pages that lead straight into the claim flow.</p></div>
+<div class="card fix"><h3>Community around each action</h3>
+<p class="pf p"><b>Need</b> Consumers want to know what is happening with a case after they join.</p>
+<p class="pf f"><b>Build</b> Updates on each case, questions and answers, opt-in alerts when a case changes, and moderation tools for your team.</p></div>
+<div class="card fix"><h3>Growth loops that bring the next person in</h3>
+<p class="pf p"><b>Need</b> Each consumer who joins can bring others who qualify too.</p>
+<p class="pf f"><b>Build</b> Referral links tied to a case, share cards, reminders for people who started but did not finish, and simple funnel metrics.</p></div>
+</div>
+<p class="closing">We would build this one greenfield piece on contract, next to your engineers and your CTO, built on your stack, shipped weekly.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All cases, people and numbers are sample data, not real Chariot data.</p>
+<div class="dbar"><button class="linkbtn" id="reset" aria-label="Reset demo">Reset demo</button></div>
+
+<div class="phone" role="region" aria-label="Consumer platform mock, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA</div>
+<div class="ptabs" role="tablist" aria-label="Demo screens">
+<button role="tab" id="t-gui" aria-selected="true" aria-controls="p-gui">Guides</button>
+<button role="tab" id="t-com" aria-selected="false" aria-controls="p-com" tabindex="-1">Case community</button>
+<button role="tab" id="t-inv" aria-selected="false" aria-controls="p-inv" tabindex="-1">Invite a friend</button>
+</div>
+<div class="screen">
+<div class="pane" id="p-gui" role="tabpanel" aria-labelledby="t-gui">
+<span class="lbl" id="l-topic">Topic</span>
+<div class="chips" role="group" aria-labelledby="l-topic" id="topics"></div>
+<div id="guides"></div>
+</div>
+<div class="pane" id="p-com" role="tabpanel" aria-labelledby="t-com" hidden></div>
+<div class="pane" id="p-inv" role="tabpanel" aria-labelledby="t-inv" hidden></div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not Chariot's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits your hiring</h2>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 to 3</span><h3>Content</h3><p>Guides by topic, the qualification quiz, links into the claim flow.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 4 to 6</span><h3>Community</h3><p>Case pages, updates, Q&amp;A, alerts and moderation tools.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 7 and on</span><h3>Growth loops</h3><p>Referrals, share cards, reminders for unfinished claims, funnel metrics, a regression suite, and a clean handover to the team you build around it.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#b9c6ec">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work on contract next to your engineers, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=Chariot%20Claims%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on public job posts and public press, checked December 17, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* guides */
+var TOPICS=["Privacy","Hidden fees","Subscriptions"];
+var GUIDES={
+ "Privacy":[
+  {t:"Did an app share your location without asking? (sample)",d:"A short guide to location sharing and consent (sample).",q:["Did you use the app in the last 2 years?","Did it ask for your location?","Were you surprised by how it was used?"]},
+  {t:"Data sold to advertisers (sample)",d:"What to check in an app's privacy settings (sample).",q:["Did you have an account?","Did you see ads based on your activity?","Did you opt out?"]}],
+ "Hidden fees":[
+  {t:"Fees that appear at checkout (sample)",d:"How to spot fees added late in a purchase (sample).",q:["Did you buy from this company?","Was a fee added at the last step?","Was the fee shown before you paid?"]},
+  {t:"Service fees on tickets (sample)",d:"Questions to ask about ticket fees (sample).",q:["Did you buy tickets online?","Was the fee higher than expected?","Did you finish the purchase?"]}],
+ "Subscriptions":[
+  {t:"Hard to cancel subscriptions (sample)",d:"Signs a cancellation flow is too hard (sample).",q:["Did you sign up online?","Did you try to cancel?","Were you charged after cancelling?"]},
+  {t:"Free trials that renew (sample)",d:"What to check before a trial ends (sample).",q:["Did you start a free trial?","Were you charged after the trial?","Did you get a reminder first?"]}]
+};
+var G;
+function resetG(){G={topic:"Privacy",quiz:{}}}
+function renderG(){
+ $("topics").innerHTML=TOPICS.map(function(t){return '<button class="chip topic" aria-pressed="'+(t===G.topic)+'">'+t+'</button>'}).join("");
+ $("topics").querySelectorAll(".topic").forEach(function(b){b.onclick=function(){G.topic=b.textContent;renderG()}});
+ $("guides").innerHTML=GUIDES[G.topic].map(function(g,i){
+  var k=G.topic+i,z=G.quiz[k],h='<div class="guide" data-k="'+k+'"><h3>'+g.t+'</h3><p>'+g.d+'</p>';
+  if(!z)h+='<button class="btn sm quizB" aria-label="Does this apply to me? '+g.t+'">Does this apply to me?</button>';
+  else if(z.step<3)h+='<div class="quiz"><p class="prog">Question '+(z.step+1)+' of 3 (sample)</p><p class="q">'+g.q[z.step]+'</p><div class="yn"><button class="ans" data-a="1" aria-label="Yes">Yes</button><button class="ans" data-a="0" aria-label="No">No</button></div></div>';
+  else{
+   var yes=z.ans.filter(Boolean).length>=2;
+   h+='<div class="quiz" role="status"><p class="res '+(yes?'y':'n')+'">'+(yes?'You may qualify for this sample action':'This sample action may not apply')+'</p>'+(z.started?'<p class="good">Demo only: this is where the claim flow would start</p>':'<button class="btn pri sm startC" aria-label="Start a claim, demo">Start a claim (demo)</button>')+'<p style="margin:8px 0 0"><button class="linkbtn retake">Retake quiz</button></p></div>';
+  }
+  return h+'</div>'}).join("");
+ var box=$("guides");
+ box.querySelectorAll(".quizB").forEach(function(b){b.onclick=function(){G.quiz[b.closest(".guide").dataset.k]={step:0,ans:[]};renderG();box.querySelector(".ans").focus()}});
+ box.querySelectorAll(".ans").forEach(function(b){b.onclick=function(){var z=G.quiz[b.closest(".guide").dataset.k];z.ans.push(b.dataset.a==="1");z.step++;renderG();var n=box.querySelector(".ans")||box.querySelector(".startC");n&&n.focus()}});
+ box.querySelectorAll(".startC").forEach(function(b){b.onclick=function(){G.quiz[b.closest(".guide").dataset.k].started=true;renderG()}});
+ box.querySelectorAll(".retake").forEach(function(b){b.onclick=function(){delete G.quiz[b.closest(".guide").dataset.k];renderG()}});
+}
+
+/* community */
+var UPDATES=[["Dec 15 (sample)","The sample law firm filed the case."],["Dec 8 (sample)","More than 1,200 sample consumers joined."],["Dec 1 (sample)","The case opened for sign ups."]];
+var QA0=[["When will I hear back? (sample)","Updates are posted here as the case moves (sample)."],["Do I need receipts? (sample)","A bank statement line is often enough (sample)."],["Can I leave the case later? (sample)","Yes, you can leave a sample case at any time."]];
+var C;
+function resetC(){C={follow:false,qa:QA0.map(function(x){return {q:x[0],a:x[1],p:false}})}}
+function renderC(){
+ var h='<div class="case"><h3>Sample case: hidden fees on a subscription service</h3><span class="lbl">Updates (sample)</span><ol class="tl3">'+UPDATES.map(function(u){return '<li>'+u[1]+'<small>'+u[0]+'</small></li>'}).join("")+'</ol>'+
+  '<div class="swrow"><button class="sw" role="switch" aria-checked="'+C.follow+'" id="follow" aria-labelledby="l-follow"></button><span id="l-follow">Follow this case</span></div>'+(C.follow?'<p class="good" role="status">Alerts on. We will tell you when this case changes (demo)</p>':'')+'</div>'+
+  '<span class="lbl" style="margin-top:12px">Questions and answers (sample)</span><ul class="qa" id="qaList">'+C.qa.map(function(x){return '<li><b>'+esc(x.q)+(x.p?'<span class="pend">Pending moderation (sample)</span>':'')+'</b>'+(x.a?'<span class="a">'+x.a+'</span>':'')+'</li>'}).join("")+'</ul>'+
+  '<form class="ask" id="askForm"><input id="askIn" aria-label="Ask a question, demo" placeholder="Ask a question (demo)"><button class="btn pri sm" type="submit">Ask</button></form>';
+ $("p-com").innerHTML=h;
+ $("follow").onclick=function(){C.follow=!C.follow;renderC();$("follow").focus();if(C.follow)toast("Alerts on (demo)")};
+ $("askForm").onsubmit=function(e){e.preventDefault();var v=$("askIn").value.trim();if(!v)return;C.qa.push({q:v,a:"",p:true});renderC();toast("Question sent for moderation (demo)")};
+}
+
+/* invite */
+var FRIENDS=["Jordan (sample)","Riley (sample)","Casey (sample)","Morgan (sample)"];
+var I;
+function resetI(){I={copied:false,friends:[],remind:false}}
+function renderI(){
+ var joined=I.friends.length,started=I.friends.filter(function(f){return f.started}).length;
+ var h='<div class="ref"><h3>Invite a friend to this sample case</h3><div class="refrow"><input id="refLink" readonly value="chariot.example/r/SAMPLE123" aria-label="Sample referral link"><button class="btn pri sm" id="copy" aria-label="Copy link">Copy link</button></div>'+(I.copied?'<p class="good" role="status">Copied (demo)</p>':'')+'</div>'+
+  '<div class="ctrs" aria-live="polite"><span class="ctr">Invited<b>'+(joined+2)+'</b></span><span class="ctr">Joined<b>'+joined+'</b></span><span class="ctr">Started a claim<b>'+started+'</b></span></div>'+
+  '<button class="btn full" id="simFriend" aria-label="Simulate: a friend joins"'+(joined>=FRIENDS.length?' disabled':'')+'>Simulate: a friend joins</button>'+
+  (joined?'<ul class="friends" aria-label="Friends, sample">'+I.friends.map(function(f){return '<li><span>'+f.n+'</span><span class="s">'+(f.started?'Started a claim':'Joined')+'</span></li>'}).join("")+'</ul>':'<p class="muted">No friends have joined yet (sample). 2 invites are pending.</p>')+
+  '<div class="case" style="margin-top:12px"><span class="lbl">Your claim (sample)</span><p style="margin:0 0 6px;font-size:.86rem">You started a claim but did not finish (sample).</p><div class="swrow"><button class="sw" role="switch" aria-checked="'+I.remind+'" id="remind" aria-labelledby="l-remind"></button><span id="l-remind">Remind me to finish</span></div>'+(I.remind?'<p class="good" role="status">Reminder set (demo)</p>':'')+'</div>';
+ $("p-inv").innerHTML=h;
+ $("copy").onclick=function(){I.copied=true;renderI();toast("Copied (demo)");try{navigator.clipboard&&navigator.clipboard.writeText($("refLink")?$("refLink").value:"chariot.example/r/SAMPLE123")}catch(e){}};
+ $("simFriend").onclick=function(){var n=I.friends.length;I.friends.push({n:FRIENDS[n],started:n%2===0});renderI();toast(FRIENDS[n]+" joined (demo)")};
+ $("remind").onclick=function(){I.remind=!I.remind;renderI();$("remind").focus()};
+}
+
+$("reset").onclick=function(){resetG();renderG();resetC();renderC();resetI();renderI();selTab(0);toast("Demo reset")};
+var tabs=[$("t-gui"),$("t-com"),$("t-inv")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){var n=e.key==="ArrowRight"?(i+1)%3:e.key==="ArrowLeft"?(i+2)%3:-1;if(n>-1){selTab(n);tabs[n].focus()}}});
+resetG();renderG();resetC();renderC();resetI();renderI();
+})();
+</script>
+</body>
+</html>
