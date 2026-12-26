@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FaceSign: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for FaceSign, based on what is public about FaceSign.">
+<meta property="og:title" content="FaceSign: a proposal from DealinDev">
+<meta property="og:description" content="A customer dashboard and integrations that ship as fast as demand grows.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#0e7490;--accent-ink:#0e7490;--accent-soft:#e6f5f8;--ink:#0f1f24;--mute:#4b5c62;--line:#e0e8ea;--bg:#f4f8f9;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a4b00;--amberbg:#fff1d6;--green:#1a7f37;--greenbg:#e8f6ec;--blue:#1d4ed8;--bluebg:#e8f0fe;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c4d3d7}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#0b5d74}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[hidden]{display:none}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--green);background:var(--greenbg);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+.green figure.card{background:var(--greenbg);border-color:#cfe9d7}
+.green blockquote{border-left-color:var(--green)}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#34444a}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #c4d3d7;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#c4d3d7}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:10px;padding:6px 9px}
+.press i{font-style:normal;display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dtabs{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.dtabs [role=tab]{border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.dtabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane[hidden]{display:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.22)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ptop h3{margin:0;font-size:1.05rem}
+.sample{font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:2px 9px;border-radius:99px}
+.lbl{display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.ctrs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ctr{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:.8rem;color:var(--mute)}
+.ctr b{color:var(--ink);font-size:1.1rem;margin-left:6px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+input[type=search],input[type=url],input[type=text]{font:inherit;font-size:.88rem;padding:8px 10px;border:1px solid #c4d3d7;border-radius:10px;background:#fff}
+.count{font-size:.82rem;color:var(--mute);margin:4px 0 8px}
+.dash{display:grid;grid-template-columns:1fr;gap:14px}
+.dash.open{grid-template-columns:1.6fr 1fr}
+@media(max-width:820px){.dash.open{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.rev{cursor:pointer}tr.rev:hover td{background:var(--bg)}
+tr.sel td{background:var(--accent-soft)}
+tr.new td{animation:hl 1.2s}
+@keyframes hl{from{background:var(--amberbg)}to{background:transparent}}
+.st{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.st.Verified{background:var(--greenbg);color:var(--green)}
+.st.Needsreview{background:var(--amberbg);color:var(--amber)}
+.st.Failed{background:var(--redbg);color:var(--red)}
+.revbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.empty td{text-align:center;color:var(--mute);background:var(--bg)}
+.side{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);align-self:start}
+.side h4{margin:0 0 6px;font-size:.95rem}
+.side ul{list-style:none;margin:8px 0 12px;padding:0;font-size:.84rem}
+.side li{padding:5px 0;border-bottom:1px dashed #c4d3d7}
+.side .row{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:640px){
+ table,tbody,tr,td{display:block}thead{display:none}
+ tr{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+ tr.sel{border-color:var(--accent)}
+ td{border:0;padding:3px 0;background:none!important}
+ td[data-l]:before{content:attr(data-l)": ";font-size:.72rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+}
+.intg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.intg{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.box h4{margin:0 0 8px;font-size:.95rem}
+pre{margin:10px 0 0;background:#0f1f24;color:#d7f1f6;border-radius:10px;padding:12px;font-size:.78rem;line-height:1.5;overflow-x:auto;white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.hosted{background:#0f1f24;color:#fff;border-radius:14px;padding:16px;text-align:center;margin-top:10px}
+.face{width:84px;height:84px;border-radius:50%;border:3px dashed #5fb3c6;margin:0 auto 10px;display:grid;place-items:center;font-size:2rem}
+.face.ok{border-style:solid;border-color:#4ade80}
+.hosted .step{font-weight:700;min-height:1.6em}
+.hosted .steps{display:flex;justify-content:center;gap:6px;margin:8px 0 12px}
+.hosted .steps span{width:28px;height:4px;border-radius:9px;background:#2b424a}
+.hosted .steps span.on{background:#5fb3c6}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #5fb3c6;border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.whrow{display:flex;gap:6px;flex-wrap:wrap}
+.whrow input{flex:1;min-width:160px}
+.log{list-style:none;margin:10px 0 0;padding:0;font-size:.8rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:120px;overflow-y:auto}
+.log li{padding:4px 0;border-bottom:1px dashed var(--line);color:var(--green)}
+.log li.muted{color:var(--mute);font-family:inherit}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0f1f24;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#a9d8e3)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#a9d8e3)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#0b2a33;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#cfe8ee;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#cfe8ee}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=FaceSign%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>FaceSign: a customer dashboard and integrations that ship as fast as demand grows</h1>
+<p class="sub">A short proposal from DealinDev, based on what is public about FaceSign.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from FaceSign's public careers page.</p>
+
+<div class="group green"><span class="gtag">In FaceSign's own words</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Customer demand is well ahead of what our small team can ship, so we're adding a very senior engineer to help build the next generation of the platform."</blockquote><figcaption class="src">FaceSign careers page, checked Dec 17, 2026</figcaption></figure>
+<figure class="card"><blockquote>"Small team, big surface area."</blockquote><figcaption class="src">FaceSign careers page, checked Dec 17, 2026</figcaption></figure>
+</div></div>
+
+<div class="note">To be clear: this is not a product problem. FaceSign says demand is ahead of what the team can ship, and the surface area is big. The idea: while your founding engineer builds the real-time video core, we can take the customer-facing surface around it, the dashboard, SDKs and partner integrations.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>Where a verification fits today</h2>
+<span class="flowlabel">Based on public pages, not on FaceSign's internal data.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">A customer adds FaceSign to their signup or login</span><span class="press"><i>Where we could help</i>SDK and integration work for each new customer</span></li>
+<li><span class="n">2</span><span class="t">The user completes a short video verification</span></li>
+<li><span class="n">3</span><span class="t">FaceSign checks it is a real, live person</span></li>
+<li><span class="n">4</span><span class="t">The result goes back to the customer</span></li>
+<li><span class="n">5</span><span class="t">The customer's team reviews results</span><span class="press"><i>Where we could help</i>Dashboard: results, review and settings for customer teams</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<div class="grid g3">
+<div class="card fix"><h3>A customer dashboard</h3>
+<p class="pf p"><b>Need</b> Customer teams see every result and act on the unclear ones.</p>
+<p class="pf f"><b>Build</b> Verification results with clear states (verified, needs review, failed), filters and search, a review queue for edge cases, webhook and API key settings, and usage summaries.</p></div>
+<div class="card fix"><h3>SDKs that are easy to drop in</h3>
+<p class="pf p"><b>Need</b> Each new customer gets live quickly, on web and mobile.</p>
+<p class="pf f"><b>Build</b> Web and mobile SDK wrappers, a hosted verification flow for quick starts, sample apps and clear integration guides.</p></div>
+<div class="card fix"><h3>Partner integrations</h3>
+<p class="pf p"><b>Need</b> FaceSign fits the tools customers already run.</p>
+<p class="pf f"><b>Build</b> Connectors for the signup and login tools customers already use, integration status per customer, and logs that make support easy.</p></div>
+</div>
+<p class="closing">We would work next to your team as extra capacity on this surface, built on your stack, shipped weekly, so your founding engineer stays on the real-time video core.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All users, customers and numbers are sample data, not real FaceSign data.</p>
+<div class="dtabs">
+<div role="tablist" aria-label="Demo screens" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+<button role="tab" id="t-dash" aria-selected="true" aria-controls="p-dash">Customer dashboard</button>
+<button role="tab" id="t-int" aria-selected="false" aria-controls="p-int" tabindex="-1">Integration</button>
+</div>
+<button class="linkbtn" id="reset" aria-label="Reset demo" style="margin-left:8px">Reset demo</button>
+</div>
+
+<div class="pane" id="p-dash" role="tabpanel" aria-labelledby="t-dash">
+<div class="panel" role="region" aria-label="Customer dashboard demo, sample data">
+<div class="ptop"><h3>Verifications <span class="sample">SAMPLE DATA</span></h3></div>
+<div class="ctrs" id="ctrs" aria-live="polite"></div>
+<div class="tools">
+<div><span class="lbl" id="l-res">Result</span><div class="chips" role="group" aria-labelledby="l-res" id="resChips"></div></div>
+<div><label class="lbl" for="q">Search by initials</label><input type="search" id="q" placeholder="e.g. AK" aria-label="Search by initials, sample"></div>
+<button class="btn" id="simNew" aria-label="Simulate: new verification">Simulate: new verification</button>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="dash" id="dash">
+<div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>User</th><th>Result</th><th>Device</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<aside class="side" id="side" hidden aria-live="polite"></aside>
+</div>
+</div>
+</div>
+
+<div class="pane" id="p-int" role="tabpanel" aria-labelledby="t-int" hidden>
+<div class="panel" role="region" aria-label="Integration demo, sample data">
+<div class="ptop"><h3>Integration <span class="sample">SAMPLE DATA</span></h3><button class="linkbtn" id="resetInt" aria-label="Reset integration demo">Reset demo</button></div>
+<div class="intg">
+<div class="box">
+<span class="lbl" id="l-plat">Platform</span>
+<div class="chips" role="group" aria-labelledby="l-plat" id="plats"></div>
+<pre id="code" aria-label="Sample code snippet, not real FaceSign code"></pre>
+<p class="count" style="margin-top:6px">Sample snippet for illustration. Not real FaceSign code.</p>
+<h4 style="margin-top:14px">Hosted flow preview (sample)</h4>
+<div class="hosted">
+<div class="face" id="face" aria-hidden="true">🙂</div>
+<div class="step" id="hstep" role="status" aria-live="polite">Ready to start</div>
+<div class="steps" aria-hidden="true"><span id="hs1"></span><span id="hs2"></span><span id="hs3"></span><span id="hs4"></span></div>
+<button class="btn pri" id="startV" aria-label="Start verification, demo">Start verification (demo)</button>
+</div>
+</div>
+<div class="box">
+<h4>Webhook settings (sample)</h4>
+<label class="lbl" for="whUrl">Endpoint URL</label>
+<div class="whrow"><input type="url" id="whUrl" value="https://example.com/webhooks/sample" aria-label="Webhook endpoint URL, sample"><button class="btn" id="sendTest" aria-label="Send test event">Send test event</button></div>
+<ul class="log" id="whLog" aria-live="polite"><li class="muted">No events yet (sample)</li></ul>
+<h4 style="margin-top:16px">API key (sample)</h4>
+<div class="whrow"><input type="text" readonly value="sk_sample_••••4f2a" aria-label="Sample API key, masked"><button class="btn sm" id="reveal" aria-label="Reveal sample API key">Reveal</button></div>
+</div>
+</div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not FaceSign's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits your hiring</h2>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 to 3</span><h3>Customer dashboard</h3><p>Results, filters, the review queue, webhook and API key settings.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 4 to 6</span><h3>SDKs</h3><p>Web and mobile wrappers, the hosted flow, sample apps and guides.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 7 and on</span><h3>Partner integrations</h3><p>Connectors, integration status, logs, a regression suite, and a clean handover to your team.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#a9d8e3">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your team, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=FaceSign%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on FaceSign's public careers page and public press, checked December 17, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+var RESULTS=["Verified","Needs review","Failed"];
+var BASE=[
+ {id:1,t:"11:42 AM",u:"AK",r:"Verified",d:"iPhone"},
+ {id:2,t:"11:38 AM",u:"BM",r:"Needs review",d:"Chrome, Windows"},
+ {id:3,t:"11:31 AM",u:"CL",r:"Verified",d:"Android"},
+ {id:4,t:"11:20 AM",u:"DP",r:"Failed",d:"Safari, Mac"},
+ {id:5,t:"11:12 AM",u:"ER",r:"Needs review",d:"iPhone"},
+ {id:6,t:"11:05 AM",u:"FS",r:"Verified",d:"Android"},
+ {id:7,t:"10:58 AM",u:"GT",r:"Verified",d:"Chrome, Mac"},
+ {id:8,t:"10:50 AM",u:"HW",r:"Failed",d:"Android"}
+];
+var CHECKS={
+ 2:["Liveness check: unclear (sample)","Face match: passed (sample)","Device: Chrome, Windows (sample)","Reason: low light in the video (sample)"],
+ 5:["Liveness check: unclear (sample)","Face match: passed (sample)","Device: iPhone (sample)","Reason: head turn not completed (sample)"]
+};
+var D;function resetD(){D={rows:BASE.map(function(x){return {id:x.id,t:x.t,u:x.u,r:x.r,d:x.d}}),f:"",q:"",sel:0,next:9,newId:0}}
+function checksFor(r){return CHECKS[r.id]||["Liveness check: unclear (sample)","Face match: passed (sample)","Device: "+r.d+" (sample)","Reason: flagged for a person to review (sample)"]}
+function renderD(){
+ $("resChips").innerHTML=['All'].concat(RESULTS).map(function(x){return '<button class="chip rf" aria-pressed="'+(D.f===(x==="All"?"":x))+'">'+(x==="All"?"All results":x)+'</button>'}).join("");
+ $("resChips").querySelectorAll(".rf").forEach(function(b){b.onclick=function(){D.f=b.textContent==="All results"?"":b.textContent;renderD()}});
+ $("q").value=D.q;
+ var c=function(x){return D.rows.filter(function(r){return r.r===x}).length};
+ $("ctrs").innerHTML=RESULTS.map(function(x){return '<span class="ctr">'+x+'<b>'+c(x)+'</b></span>'}).join("");
+ var q=D.q.trim().toUpperCase();
+ var rows=D.rows.filter(function(r){return (!D.f||r.r===D.f)&&(!q||r.u.indexOf(q)>-1)});
+ $("count").textContent="Showing "+rows.length+" of "+D.rows.length+" sample verifications";
+ $("tbody").innerHTML=rows.length?rows.map(function(r){
+  var rev=r.r==="Needs review";
+  return '<tr class="'+(rev?'rev ':'')+(D.sel===r.id?'sel ':'')+(D.newId===r.id?'new':'')+'" data-id="'+r.id+'"><td data-l="Time">'+r.t+'</td><td data-l="User"><b>'+r.u+'</b></td><td data-l="Result">'+(rev?'<button class="revbtn" aria-label="Open review for '+r.u+', needs review"><span class="st Needsreview">Needs review</span></button>':'<span class="st '+r.r+'">'+r.r+'</span>')+'</td><td data-l="Device">'+r.d+'</td></tr>'}).join(""):'<tr class="empty"><td colspan="4">No sample verifications match.</td></tr>';
+ $("tbody").querySelectorAll("tr.rev").forEach(function(tr){tr.onclick=function(){D.sel=+tr.dataset.id;renderD();$("side").querySelector("button").focus()}});
+ var s=D.rows.filter(function(r){return r.id===D.sel&&r.r==="Needs review"})[0];
+ $("dash").className="dash"+(s?" open":"");$("side").hidden=!s;
+ if(s)$("side").innerHTML='<h4>Review: '+s.u+', '+s.t+' (sample)</h4><ul>'+checksFor(s).map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><div class="row"><button class="btn pri sm" id="mkV" aria-label="Mark verified">Mark verified</button><button class="btn sm" id="mkF" aria-label="Mark failed">Mark failed</button><button class="linkbtn" id="closeS" aria-label="Close review panel">Close</button></div>';
+ if(s){$("mkV").onclick=function(){decide(s.id,"Verified")};$("mkF").onclick=function(){decide(s.id,"Failed")};$("closeS").onclick=function(){D.sel=0;renderD()}}
+}
+function decide(id,res){D.rows.forEach(function(r){if(r.id===id)r.r=res});D.sel=0;renderD();toast("Marked "+res.toLowerCase()+" (demo)")}
+$("q").oninput=function(){D.q=this.value;renderD();$("q").focus()};
+var NEWU=["JM","KP","LR","MN","OQ"],NEWD=["iPhone","Android","Chrome, Windows","Safari, Mac"],NEWR=["Verified","Verified","Needs review","Failed","Verified"];
+$("simNew").onclick=function(){
+ var i=D.next-9;D.rows.unshift({id:D.next,t:"Just now",u:NEWU[i%5],r:NEWR[i%5],d:NEWD[i%4]});D.newId=D.next;D.next++;D.f="";D.q="";renderD();toast("New sample verification added");
+};
+
+/* integration */
+var PLATS=["Web","iOS","Android","Hosted flow"];
+var CODE={
+ "Web":"// Sample snippet, not real FaceSign code\nimport { verify } from \"sample-verify-web\";\n\nverify({\n  session: sessionId,\n  onDone: (result) => save(result)\n});",
+ "iOS":"// Sample snippet, not real FaceSign code\nimport SampleVerify\n\nSampleVerify.start(from: self) { result in\n    save(result)\n}",
+ "Android":"// Sample snippet, not real FaceSign code\nSampleVerify.start(this) { result ->\n    save(result)\n}",
+ "Hosted flow":"# Sample snippet, not real FaceSign code\n# Send the user to a hosted page:\nhttps://verify.example.com/start?session=SAMPLE\n# The result arrives by webhook."
+};
+var I,hrun=0;
+function resetI(){hrun++;I={plat:"Web",step:-1,log:[],reveal:false};renderI()}
+function renderI(){
+ $("plats").innerHTML=PLATS.map(function(p){return '<button class="chip pf2" aria-pressed="'+(p===I.plat)+'">'+p+'</button>'}).join("");
+ $("plats").querySelectorAll(".pf2").forEach(function(b){b.onclick=function(){I.plat=b.textContent;renderI()}});
+ $("code").textContent=CODE[I.plat];
+ var names=["Look at the camera","Turn your head","Checking","Verified (demo)"];
+ $("hstep").innerHTML=I.step<0?"Ready to start":(I.step===2?'<span class="spin" aria-hidden="true"></span>':'')+names[I.step];
+ ["hs1","hs2","hs3","hs4"].forEach(function(id,i){$(id).className=i<=I.step?"on":""});
+ $("face").className="face"+(I.step===3?" ok":"");$("face").textContent=I.step===3?"✓":"🙂";
+ $("startV").disabled=I.step>=0&&I.step<3;$("startV").textContent=I.step===3?"Run again (demo)":"Start verification (demo)";
+ $("whLog").innerHTML=I.log.length?I.log.map(function(l){return '<li>'+l+'</li>'}).join(""):'<li class="muted">No events yet (sample)</li>';
+ $("reveal").textContent=I.reveal?"Hide":"Reveal";
+ document.querySelector('[aria-label="Sample API key, masked"]').value=I.reveal?"sk_sample_demo_4f2a":"sk_sample_••••4f2a";
+}
+$("startV").onclick=function(){var r=++hrun;I.step=0;renderI();[1,2,3].forEach(function(s){setTimeout(function(){if(r!==hrun)return;I.step=s;renderI();if(s===3)toast("Verified (demo)")},s*1100)})};
+$("sendTest").onclick=function(){var u=$("whUrl").value.trim();if(!/^https?:\/\/.+\..+/.test(u)){toast("Enter a valid URL (sample)");$("whUrl").focus();return}I.log.unshift("200 OK, verification.completed (sample)");renderI();toast("Test event sent (demo)")};
+$("reveal").onclick=function(){I.reveal=!I.reveal;renderI()};
+$("resetInt").onclick=function(){resetI();toast("Demo reset")};
+
+$("reset").onclick=function(){resetD();renderD();resetI();toast("Demo reset")};
+var tabs=[$("t-dash"),$("t-int")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+resetD();renderD();resetI();
+})();
+</script>
+</body>
+</html>

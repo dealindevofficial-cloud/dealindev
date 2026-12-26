@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/p/legion-health-t6q1", destination: "/proposals/legion-health-t6q1.html" },
       { source: "/p/marble-v8c5", destination: "/proposals/marble-v8c5.html" },
       { source: "/p/chariot-claims-h2w7", destination: "/proposals/chariot-claims-h2w7.html" },
+      { source: "/p/facesign-b9d4", destination: "/proposals/facesign-b9d4.html" },
     ];
   },
   async headers() {
