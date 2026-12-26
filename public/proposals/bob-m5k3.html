@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BOB: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for BOB, based on what is public about BOB.">
+<meta property="og:title" content="BOB: a proposal from DealinDev">
+<meta property="og:description" content="A clear dashboard and chat experiences for every small business owner.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#15803d;--accent-ink:#15803d;--accent-soft:#e8f6ed;--ink:#10201a;--mute:#4b5b52;--line:#e1e9e4;--bg:#f4f8f5;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a4b00;--amberbg:#fff1d6;--green:#1a7f37;--greenbg:#e8f6ec;--blue:#1d4ed8;--bluebg:#e8f0fe;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c6d5cc}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#116632}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[hidden]{display:none}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--green);background:var(--greenbg);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure.card{margin:0}
+.green figure.card{background:var(--greenbg);border-color:#cfe9d7}
+.green blockquote{border-left-color:var(--green)}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#34443b}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #c6d5cc;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#c6d5cc}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+.press{display:block;margin-top:10px;font-size:.78rem;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:10px;padding:6px 9px}
+.press i{font-style:normal;display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+/* demo */
+.dtabs{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.dtabs [role=tab]{border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.dtabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane[hidden]{display:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.22)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ptop h3{margin:0;font-size:1.05rem}
+.sample{font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:2px 9px;border-radius:99px}
+.lbl{display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--bg);border-radius:14px;padding:12px 14px}
+.kpi .k{font-size:.76rem;color:var(--mute);font-weight:600}
+.kpi .v{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:.74rem;color:var(--mute)}
+.plain{font-size:.92rem;margin:6px 0 12px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.chart .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.chart .b i{display:block;width:100%;max-width:44px;background:var(--accent);border-radius:6px 6px 0 0}
+.chart .b.neg i{background:#f0a58f}
+.chart .b span{font-size:.68rem;color:var(--mute)}
+.clabels{display:flex;gap:8px;margin-top:4px}.clabels span{flex:1;text-align:center;font-size:.68rem;color:var(--mute)}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.box h4{margin:0 0 8px;font-size:.95rem;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrs{display:flex;gap:6px}
+.ctr{background:var(--bg);border-radius:10px;padding:4px 10px;font-size:.76rem;color:var(--mute)}
+.ctr b{color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;font-size:.86rem}
+.item.done{background:var(--greenbg);border-color:#bfe5cb}
+.item b{display:block}
+.item small{color:var(--mute);font-size:.76rem}
+.item .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.doneTag{font-size:.74rem;font-weight:700;color:var(--green)}
+.asked{font-size:.76rem;color:var(--accent-ink);margin-top:6px}
+.alert{border:1px solid #f0d49a;background:var(--amberbg);border-radius:14px;padding:14px;margin-top:14px}
+.alert b{display:block;color:var(--amber)}
+.alert .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.alert .res{font-size:.82rem;font-weight:700;margin-top:6px}
+.summary{font-size:.86rem;margin:12px 0 0;background:var(--bg);border-radius:12px;padding:10px 12px}
+.phone{position:relative;width:100%;max-width:380px;margin:0 auto;background:#fff;border:10px solid #10201a;border-radius:44px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);display:flex;flex-direction:column;height:720px}
+.notch{height:22px;display:flex;justify-content:center;align-items:center;flex:none}.notch i{width:90px;height:6px;border-radius:9px;background:#e1e9e4}
+.samplebar{flex:none;text-align:center;font-size:.72rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:3px 0;letter-spacing:.05em}
+.chan{flex:none;display:flex;gap:6px;justify-content:center;padding:8px;border-bottom:1px solid var(--line)}
+.chan button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.chan button[aria-pressed=true]{color:#fff}
+.chanbar{flex:none;padding:8px 12px;font-size:.82rem;font-weight:700;color:#fff}
+.chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:12px}
+.msg{font-size:.86rem;padding:9px 12px;max-width:85%;line-height:1.45}
+.msg.bot{align-self:flex-start}
+.msg.me{align-self:flex-end}
+.msg .ap{margin-top:8px}
+.msg .okc{display:block;margin-top:6px;font-size:.76rem;font-weight:700}
+/* channel skins */
+.ch-WhatsApp .chan button[aria-pressed=true]{background:#128c7e;border-color:#128c7e}
+.ch-WhatsApp .chanbar{background:#075e54}
+.ch-WhatsApp .chat{background:#ece5dd}
+.ch-WhatsApp .msg{border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.ch-WhatsApp .msg.bot{background:#fff}.ch-WhatsApp .msg.me{background:#dcf8c6}
+.ch-Slack .chan button[aria-pressed=true]{background:#4a154b;border-color:#4a154b}
+.ch-Slack .chanbar{background:#4a154b}
+.ch-Slack .chat{background:#fff}
+.ch-Slack .msg{border-radius:6px;border-left:3px solid #4a154b;background:#f8f8f8;max-width:100%}
+.ch-Slack .msg.me{align-self:flex-start;border-left-color:#15803d}
+.ch-Slack .msg:before{display:block;font-size:.7rem;font-weight:700;color:var(--mute)}
+.ch-Slack .msg.bot:before{content:"BOB (sample app)"}
+.ch-Slack .msg.me:before{content:"You (sample)"}
+.ch-Teams .chan button[aria-pressed=true]{background:#464775;border-color:#464775}
+.ch-Teams .chanbar{background:#464775}
+.ch-Teams .chat{background:#f5f5f5}
+.ch-Teams .msg{border-radius:8px}
+.ch-Teams .msg.bot{background:#fff;border:1px solid #e1e1e1}.ch-Teams .msg.me{background:#e8ebfa}
+.quick{flex:none;display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.78rem;font-weight:600;padding:6px 10px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#10201a;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#a9dcbb)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#a9dcbb)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#0f2a1a;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#d2eadb;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#d2eadb}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=BOB%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>BOB: a clear dashboard and chat experiences for every small business owner</h1>
+<p class="sub">A short proposal from DealinDev, based on what is public about BOB.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the fix</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from BOB's public job post, as listed on a job board copy.</p>
+
+<div class="group green"><span class="gtag">Hiring a founding engineer</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"Small team, high trust, zero bureaucracy."</blockquote><figcaption class="src">BOB founding full-stack engineer post</figcaption></figure>
+<figure class="card"><blockquote>"Founding hire, real ownership."</blockquote><figcaption class="src">BOB founding full-stack engineer post</figcaption></figure>
+</div></div>
+
+<div class="note">To be clear: this is not a product problem. BOB is hiring a founding full-stack engineer with real ownership. The idea: while that hire and your core team focus on the ledger and payments, we can take the front end, the dashboard, the app screens and the chat experiences in WhatsApp, Slack and Teams.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How an owner works with BOB today</h2>
+<span class="flowlabel">Based on public press, not on BOB's internal data.</span>
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Owner messages BOB on WhatsApp, text, Slack, Teams or email</span><span class="press"><i>Where we could help</i>Chat experiences across many channels</span></li>
+<li><span class="n">2</span><span class="t">BOB handles bookkeeping, invoices or payments</span></li>
+<li><span class="n">3</span><span class="t">BOB replies in plain language</span></li>
+<li><span class="n">4</span><span class="t">Owner checks the BOB app</span><span class="press"><i>Where we could help</i>Dashboard and app front end</span></li>
+<li><span class="n">5</span><span class="t">Owner approves payments or invoices</span></li>
+</ol>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<div class="grid g3">
+<div class="card fix"><h3>A dashboard that explains the money</h3>
+<p class="pf p"><b>Need</b> Owners see what changed and what needs them today.</p>
+<p class="pf f"><b>Build</b> Cash flow in plain language, upcoming bills and invoices, what changed this week, and one tap actions to approve or follow up.</p></div>
+<div class="card fix"><h3>Chat experiences that feel the same everywhere</h3>
+<p class="pf p"><b>Need</b> Owners get the same clear answer whichever app they use.</p>
+<p class="pf f"><b>Build</b> Consistent invoice, payment and cash flow replies in WhatsApp, Slack and Teams, with approve buttons inside the chat and clear confirmations.</p></div>
+<div class="card fix"><h3>Approvals and alerts for owners</h3>
+<p class="pf p"><b>Need</b> Nothing waits in one channel while the owner is in another.</p>
+<p class="pf f"><b>Build</b> A single approvals inbox across channels, alerts for unusual charges, and weekly summaries an owner can read in a minute.</p></div>
+</div>
+<p class="closing">We would work next to your team and your founding engineer as extra capacity on the front end, built on your stack, shipped weekly, so your core engineers stay on the ledger and payments.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the fix</h2>
+<p class="lead">A clickable mock. All businesses, amounts and messages are sample data, not real BOB data.</p>
+<div class="dtabs">
+<div role="tablist" aria-label="Demo screens" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+<button role="tab" id="t-dash" aria-selected="true" aria-controls="p-dash">Owner dashboard</button>
+<button role="tab" id="t-chat" aria-selected="false" aria-controls="p-chat" tabindex="-1">Chat with BOB</button>
+</div>
+<button class="linkbtn" id="reset" aria-label="Reset demo" style="margin-left:8px">Reset demo</button>
+</div>
+
+<div class="pane" id="p-dash" role="tabpanel" aria-labelledby="t-dash">
+<div class="panel" role="region" aria-label="Owner dashboard demo, sample data">
+<div class="ptop"><h3>Sample business: Riverside Bakery (sample) <span class="sample">SAMPLE DATA</span></h3></div>
+<div class="kpis">
+<div class="kpi"><div class="k">Cash flow this month</div><div class="v">+$4,200</div><div class="s">sample number</div></div>
+<div class="kpi"><div class="k">Invoices waiting</div><div class="v" id="kInv">3</div><div class="s">sample number</div></div>
+<div class="kpi"><div class="k">Bills due this week</div><div class="v" id="kBill">2</div><div class="s">sample number</div></div>
+</div>
+<p class="plain">In plain language: more came in than went out this month, mostly from weekend orders. Two supplier bills are due Friday (sample).</p>
+<span class="lbl">Cash flow by week, last 6 weeks (sample)</span>
+<div class="chart" id="chart" role="img" aria-label="Sample cash flow bar chart for 6 weeks"></div>
+<div class="clabels" id="clabels"></div>
+<div class="two">
+<div class="box"><h4>Approvals inbox <span class="ctrs" id="ctrs" aria-live="polite"></span></h4><div id="inbox"></div></div>
+<div>
+<div class="alert" id="alert"></div>
+<p class="summary"><b>This week (sample):</b> weekend sales were up, flour bills rose, and one charge looks unusual. Read in under a minute.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="pane" id="p-chat" role="tabpanel" aria-labelledby="t-chat" hidden>
+<div class="phone ch-WhatsApp" id="phone" role="region" aria-label="Chat with BOB demo, sample data">
+<div class="notch"><i></i></div>
+<div class="samplebar">SAMPLE DATA</div>
+<div class="chan" role="group" aria-label="Channel">
+<button aria-pressed="true" data-c="WhatsApp">WhatsApp</button>
+<button aria-pressed="false" data-c="Slack">Slack</button>
+<button aria-pressed="false" data-c="Teams">Teams</button>
+</div>
+<div class="chanbar" id="chanbar">BOB on WhatsApp (sample)</div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="quick" role="group" aria-label="Quick questions">
+<button class="chip qchip">How is cash flow?</button>
+<button class="chip qchip">Send invoice to a client</button>
+<button class="chip qchip">Pay supplier</button>
+</div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not BOB's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits your hiring</h2>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 to 3</span><h3>Dashboard</h3><p>Cash flow in plain language, bills and invoices, weekly changes.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 4 to 6</span><h3>Chat experiences</h3><p>Consistent replies and in-chat approvals across WhatsApp, Slack and Teams.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 7 and on</span><h3>Approvals and alerts</h3><p>The approvals inbox across channels, unusual charge alerts, weekly summaries, a regression suite, and a clean handover to your founding engineer.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#a9dcbb">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your team, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=BOB%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on public press and BOB's public job post, checked December 17, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+var WEEKS=[["Wk 1",60],["Wk 2",45],["Wk 3",-25],["Wk 4",70],["Wk 5",55],["Wk 6",80]];
+var ITEMS=[
+ {id:1,t:"Invoice to send",d:"Sample client: Corner Cafe, catering order (sample)",q:"Tell me about the Corner Cafe invoice"},
+ {id:2,t:"Supplier payment",d:"Sample supplier: Mill Flour Co, due Friday (sample)",q:"Tell me about the Mill Flour payment"},
+ {id:3,t:"Receipt to categorize",d:"Sample receipt: kitchen supplies (sample)",q:"How should I categorize the kitchen supplies receipt?"},
+ {id:4,t:"Payroll reminder",d:"Sample payroll run for Friday (sample)",q:"What do I need to check before payroll?"}
+];
+var S;
+function resetS(){S={done:{},asked:{},alert:"",chan:"WhatsApp",msgs:[]}}
+function renderDash(){
+ var max=80;
+ $("chart").innerHTML=WEEKS.map(function(w){return '<div class="b'+(w[1]<0?' neg':'')+'"><i style="height:'+Math.round(Math.abs(w[1])/max*100)+'%"></i></div>'}).join("");
+ $("clabels").innerHTML=WEEKS.map(function(w){return '<span>'+w[0]+(w[1]<0?' (down)':'')+'</span>'}).join("");
+ var done=Object.keys(S.done).length;
+ $("ctrs").innerHTML='<span class="ctr">Waiting<b>'+(ITEMS.length-done)+'</b></span><span class="ctr">Done<b>'+done+'</b></span>';
+ $("kInv").textContent=S.done[1]?"2":"3";$("kBill").textContent=S.done[2]?"1":"2";
+ $("inbox").innerHTML=ITEMS.map(function(it){
+  var d=S.done[it.id];
+  return '<div class="item'+(d?' done':'')+'" data-id="'+it.id+'"><b>'+it.t+'</b><small>'+it.d+'</small>'+(d?'<div class="doneTag">Done'+(d==="chat"?' (approved in chat)':'')+' (demo)</div>':'<div class="row"><button class="btn pri sm approve" aria-label="Approve: '+it.t+'">Approve</button><button class="btn sm ask" aria-label="Ask BOB about: '+it.t+'">Ask BOB</button></div>')+(S.asked[it.id]&&!d?'<div class="asked">'+esc(S.asked[it.id])+'</div>':'')+'</div>'}).join("");
+ $("inbox").querySelectorAll(".approve").forEach(function(b){b.onclick=function(){S.done[+b.closest(".item").dataset.id]="dash";renderDash();toast("Approved (demo)")}});
+ $("inbox").querySelectorAll(".ask").forEach(function(b){b.onclick=function(){var it=ITEMS.filter(function(x){return x.id===+b.closest(".item").dataset.id})[0];ask(it.q,it.id);selTab(1);toast("BOB answered in chat (demo)")}});
+ var a=$("alert");
+ if(!S.alert)a.innerHTML='<b>Unusual charge: sample supplier, higher than usual (sample)</b><span style="font-size:.84rem">Mill Flour Co charged more than its usual weekly order (sample).</span><div class="row"><button class="btn sm" id="okCharge" aria-label="Looks right">Looks right</button><button class="btn sm" id="flagCharge" aria-label="Flag it">Flag it</button></div>';
+ else a.innerHTML='<b>Unusual charge: sample supplier, higher than usual (sample)</b><div class="res" role="status">'+(S.alert==="ok"?"Marked as looks right (demo)":"Flagged for review (demo)")+'</div>';
+ if($("okCharge"))$("okCharge").onclick=function(){S.alert="ok";renderDash();toast("Marked as looks right (demo)")};
+ if($("flagCharge"))$("flagCharge").onclick=function(){S.alert="flag";renderDash();toast("Flagged (demo)")};
+}
+
+/* chat */
+var REPLIES={
+ "How is cash flow?":{t:"Cash flow is positive this month (sample). More came in than went out, mostly from weekend orders. Two supplier bills are due Friday."},
+ "Send invoice to a client":{t:"I drafted an invoice for Corner Cafe for the catering order (sample). Want me to send it?",approve:1},
+ "Pay supplier":{t:"Mill Flour Co is due Friday (sample). Want me to schedule the payment?",approve:2}
+};
+function renderChat(){
+ document.querySelectorAll(".chan button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===S.chan)});
+ $("phone").className="phone ch-"+S.chan;$("chanbar").textContent="BOB on "+S.chan+" (sample)";
+ $("chat").innerHTML='<div class="msg bot">Hi, I am BOB (sample). Ask me about cash flow, invoices or payments.</div>'+S.msgs.map(function(m,i){
+  var h='<div class="msg '+m.k+'">'+esc(m.t);
+  if(m.approve){h+=S.done[m.approve]?'<span class="okc">Approved in chat (demo)</span>':'<div class="ap"><button class="btn pri sm chatAp" data-i="'+i+'" aria-label="Approve in chat">Approve</button></div>'}
+  return h+'</div>'}).join("");
+ $("chat").querySelectorAll(".chatAp").forEach(function(b){b.onclick=function(){var m=S.msgs[+b.dataset.i];S.done[m.approve]="chat";renderChat();renderDash();toast("Approved in chat (demo)")}});
+ $("chat").scrollTop=$("chat").scrollHeight;
+}
+function ask(q,itemId){
+ S.msgs.push({k:"me",t:q});
+ var r=REPLIES[q];
+ if(r)S.msgs.push({k:"bot",t:r.t,approve:r.approve&&!S.done[r.approve]?r.approve:0});
+ else{
+  var ans={"Tell me about the Corner Cafe invoice":"The Corner Cafe invoice is drafted and waiting for your approval (sample). You can approve it from the dashboard inbox.",
+   "Tell me about the Mill Flour payment":"Mill Flour Co is due Friday (sample). It is in your approvals inbox, and I flagged a charge from them that looks higher than usual.",
+   "How should I categorize the kitchen supplies receipt?":"I would put it under kitchen supplies, the same as last month (sample). Approve it in the inbox to confirm.",
+   "What do I need to check before payroll?":"Check hours for 6 sample staff and confirm the Friday run (sample). The reminder is in your inbox."}[q]||"Here is what I found (sample).";
+  S.msgs.push({k:"bot",t:ans});
+  if(itemId)S.asked[itemId]="BOB: "+ans;
+ }
+ renderChat();renderDash();
+}
+document.querySelectorAll(".chan button").forEach(function(b){b.onclick=function(){S.chan=b.dataset.c;renderChat()}});
+document.querySelectorAll(".qchip").forEach(function(b){b.onclick=function(){ask(b.textContent)}});
+
+$("reset").onclick=function(){resetS();renderDash();renderChat();toast("Demo reset")};
+var tabs=[$("t-dash"),$("t-chat")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+resetS();renderDash();renderChat();
+})();
+</script>
+</body>
+</html>
