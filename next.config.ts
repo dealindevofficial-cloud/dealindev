@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       { source: "/p/bob-m5k3", destination: "/proposals/bob-m5k3.html" },
       { source: "/p/toutix-y7f2", destination: "/proposals/toutix-y7f2.html" },
       { source: "/p/duet-n4s6", destination: "/proposals/duet-n4s6.html" },
+      { source: "/p/agentcard-4w9w", destination: "/proposals/agentcard-4w9w.html" },
     ];
   },
   async headers() {
