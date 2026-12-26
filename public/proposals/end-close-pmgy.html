@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>End Close: a proposal from DealinDev</title>
+<meta name="description" content="A short proposal from DealinDev for End Close, based on what is public about End Close.">
+<meta property="og:title" content="End Close: a proposal from DealinDev">
+<meta property="og:description" content="Extra hands for RecBench and your standalone agent.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{--accent:#047857;--accent-ink:#047857;--accent-soft:#e6f6ef;--ink:#10201a;--mute:#4b5b52;--line:#dce8e2;--bg:#f4f8f5;--card:#fff;--red:#b42318;--redbg:#fdecea;--amber:#8a4b00;--amberbg:#fff1d6;--green:#1a7f37;--greenbg:#e8f6ec;--blue:#1d4ed8;--bluebg:#e8f0fe;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.brand{display:flex;align-items:center}.brand img{height:40px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:hover{border-color:#c5d6cd}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#036348}
+.btn.big{font-size:1.05rem;padding:15px 26px}
+.btn.sm{font-size:.78rem;padding:6px 10px}
+.btn.full{width:100%;border-radius:12px;padding:11px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn[hidden]{display:none}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,var(--accent-soft),#fff)}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;max-width:900px}
+.sub{font-size:1.15rem;color:var(--mute);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc a{font-size:.85rem;color:var(--mute);text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.toc a:hover{color:var(--ink)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:0 0 8px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 28px;max-width:760px}
+.kicker{font-size:.8rem;font-weight:700;color:var(--accent-ink);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.group{margin-bottom:28px}
+.gtag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--green);background:var(--greenbg);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+figure.card{margin:0}
+.green figure.card{background:var(--greenbg);border-color:#cfe9d7}
+.green blockquote{border-left-color:var(--green)}
+blockquote{margin:0 0 10px;font-size:1.02rem;padding-left:16px;border-left:3px solid var(--accent)}
+.src{display:inline-block;font-size:.76rem;color:var(--mute);background:#fff;border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:6px}
+.stat{font-weight:600;margin:0 0 16px}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;color:#34443b}
+.flowlabel{font-size:.82rem;font-weight:600;color:var(--mute);background:#fff;border:1px dashed #c5d6cd;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:20px}
+.todaygrid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px;align-items:start}
+@media(max-width:900px){.todaygrid{grid-template-columns:1fr}}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(5,1fr)}
+.flow li{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.flow li:not(:last-child):after{content:"";position:absolute;top:30px;right:-12px;width:12px;height:2px;background:#c5d6cd}
+.flow .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.9rem;margin-bottom:8px}
+.flow .t{font-weight:600;font-size:.95rem}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow li:not(:last-child):after{top:auto;bottom:-12px;left:28px;right:auto;width:2px;height:12px}}
+.coming h3{margin:0 0 10px;font-size:1.05rem}
+.coming li{margin:0 0 12px}
+.press{display:block;margin-top:8px;font-size:.78rem;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:10px;padding:6px 9px}
+.press i{font-style:normal;display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.fix h3{margin:0 0 12px;font-size:1.12rem}
+.pf{font-size:.92rem;margin:0 0 10px}.pf b{display:inline-block;min-width:56px;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.pf.p b{color:var(--amber)}.pf.f b{color:var(--green)}
+.closing{margin-top:24px;font-weight:600}
+.dtabs{display:flex;gap:6px;justify-content:center;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.dtabs [role=tab]{border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:.92rem;padding:9px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}
+.dtabs [role=tab][aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane[hidden]{display:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px -30px rgba(0,0,0,.22)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ptop h3{margin:0;font-size:1.05rem}
+.sample{font-size:.7rem;font-weight:700;color:var(--amber);background:var(--amberbg);padding:2px 9px;border-radius:99px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;font:inherit;font-size:.78rem;font-weight:600;padding:6px 10px;border-radius:99px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.table{width:100%;border-collapse:collapse;font-size:.86rem}
+.table th,.table td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.table tr.unmatched{background:var(--amberbg)}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.box h4{margin:0 0 8px;font-size:.95rem}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.leadrow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.explain{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;font-size:.86rem}
+.conf{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink)}
+.okmsg{font-weight:700;color:var(--green);margin-top:8px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:.84rem;color:var(--accent-ink);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#10201a;color:#fff;font-size:.88rem;padding:9px 18px;border-radius:99px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.caption{font-size:.78rem;color:var(--mute);margin-top:14px;text-align:center}
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tl:before{content:"";position:absolute;top:22px;left:8%;right:8%;height:3px;background:linear-gradient(90deg,var(--accent),#86d3b5)}
+.tl .card{position:relative;padding-top:40px}
+.tl .dot{position:absolute;top:12px;left:20px;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl .when{font-size:.78rem;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.tl h3{margin:4px 0 8px;font-size:1.1rem}.tl p{margin:0;color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.tl{grid-template-columns:1fr}.tl:before{top:0;bottom:0;left:30px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),#86d3b5)}}
+.foot{font-size:.85rem;color:var(--mute);margin-top:16px}
+.cta{text-align:center;background:#0f2a1a;color:#fff;border-radius:28px;padding:56px 24px}
+.cta h2{color:#fff}.cta p{color:#c7ead8;max-width:560px;margin:0 auto 24px}
+.cta .btn.pri{background:#fff;border-color:#fff;color:var(--accent-ink)}.cta .btn.pri:hover{background:var(--accent-soft)}
+.cta .addr{margin-top:20px;font-size:.92rem;color:#c7ead8}.cta .addr b{color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:420px){.top .btn{font-size:.8rem;padding:8px 11px}.brand img{height:34px}.hero{padding-top:44px}section{padding:48px 0}.panel{padding:12px}.table{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="https://dealindev.com" aria-label="DealinDev website"><img src="/brand/dealindev-horizontal-color.svg" alt="DealinDev" width="138" height="40"></a>
+<a class="btn pri" href="mailto:masood@dealindev.cc?subject=End%20Close%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<h1>End Close: extra hands for RecBench and your standalone agent</h1>
+<p class="sub">A short proposal from DealinDev, based on what is public about End Close.</p>
+<nav class="toc" aria-label="Sections"><a href="#quotes">What is public</a><a href="#today">Today</a><a href="#fix">What we would build</a><a href="#demo">Try the idea</a><a href="#roadmap">Roadmap</a><a href="#cta">Talk</a></nav>
+</div></div>
+
+<section id="quotes"><div class="wrap">
+<span class="kicker">1</span>
+<h2>What is public today</h2>
+<p class="lead">Taken word for word from public press about End Close.</p>
+
+<div class="group green"><span class="gtag">Hiring and upcoming releases, Nov 17, 2026</span>
+<div class="qgrid">
+<figure class="card"><blockquote>"It is currently recruiting for engineering and enterprise sales roles."</blockquote><figcaption class="src">Silicon Republic, Nov 17, 2026</figcaption></figure>
+<figure class="card"><blockquote>"the start-up intends to release two new elements"</blockquote><figcaption class="src">Silicon Republic, Nov 17, 2026</figcaption></figure>
+<figure class="card"><blockquote>"RecBench, a benchmark for how well AI models handle reconciliation tasks, and secondly, a standalone version of its own agent"</blockquote><figcaption class="src">Silicon Republic, Nov 17, 2026</figcaption></figure>
+</div></div>
+
+<p class="stat">Team Size: 2, per the YC profile.</p>
+<div class="note">To be clear: this is not a product problem. End Close is building reconciliation for high-volume payments companies with a focused founding team. The idea is simple: while you hire, we can take one launch, RecBench or the standalone agent, so you stay on the core product and customers.</div>
+</div></section>
+
+<section id="today" class="alt"><div class="wrap">
+<span class="kicker">2</span>
+<h2>How End Close works today, and what comes next</h2>
+<span class="flowlabel">Based on public press and pages, not on End Close's internal data.</span>
+<div class="todaygrid">
+<ol class="flow">
+<li><span class="n">1</span><span class="t">Payment records arrive from many systems</span></li>
+<li><span class="n">2</span><span class="t">Rules-based matching pairs transactions</span></li>
+<li><span class="n">3</span><span class="t">Exceptions are flagged</span></li>
+<li><span class="n">4</span><span class="t">AI agents investigate exceptions</span></li>
+<li><span class="n">5</span><span class="t">The finance team reviews and closes</span></li>
+</ol>
+<div class="card coming">
+<h3>Coming next</h3>
+<ul>
+<li>RecBench, a benchmark for how well AI models handle reconciliation tasks<span class="press"><i>Where we could help</i>Benchmark datasets, scoring and a results page</span></li>
+<li>A standalone version of its own agent<span class="press"><i>Where we could help</i>Standalone agent: setup, runs, results and exports</span></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="fix"><div class="wrap">
+<span class="kicker">3</span>
+<h2>What we would build</h2>
+<div class="grid g3">
+<div class="card fix"><h3>RecBench, ready to publish</h3>
+<p class="pf p"><b>Need</b> A public benchmark needs tasks, scores and a clear method.</p>
+<p class="pf f"><b>Build</b> Benchmark task sets for reconciliation cases, a scoring runner that compares models on the same tasks, repeatable runs with saved results, and a public results page with clear methodology.</p></div>
+<div class="card fix"><h3>A standalone agent experience</h3>
+<p class="pf p"><b>Need</b> Teams outside the core product still need a simple way to run the agent.</p>
+<p class="pf f"><b>Build</b> A simple setup flow, a place to upload or connect records, agent runs with progress and explanations for each exception, and exports of findings.</p></div>
+<div class="card fix"><h3>Tooling around both launches</h3>
+<p class="pf p"><b>Need</b> Each launch needs checks, docs and a way to see usage.</p>
+<p class="pf f"><b>Build</b> Evaluation dashboards, regression checks when models or rules change, docs and quickstarts, and usage telemetry.</p></div>
+</div>
+<p class="closing">We would work next to you and the engineers you hire as extra capacity on one launch, built on your stack, shipped weekly.</p>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<span class="kicker">4</span>
+<h2>Try the idea</h2>
+<p class="lead">A clickable mock. All models, records and numbers are sample data, not real End Close data.</p>
+<div class="dtabs">
+<div role="tablist" aria-label="Demo screens" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">
+<button role="tab" id="t-bench" aria-selected="true" aria-controls="p-bench">RecBench</button>
+<button role="tab" id="t-agent" aria-selected="false" aria-controls="p-agent" tabindex="-1">Standalone agent</button>
+</div>
+<button class="linkbtn" id="reset" aria-label="Reset demo">Reset demo</button>
+</div>
+
+<div class="pane" id="p-bench" role="tabpanel" aria-labelledby="t-bench">
+<div class="panel" role="region" aria-label="RecBench demo, sample data">
+<div class="ptop"><h3>RecBench <span class="sample">SAMPLE DATA</span></h3></div>
+<div style="overflow-x:auto;min-width:0">
+<table class="table" aria-label="Sample reconciliation tasks">
+<thead><tr><th>Task</th><th>Score</th></tr></thead>
+<tbody id="tasks"></tbody>
+</table>
+</div>
+<span class="lbl" style="display:block;font-size:.72rem;font-weight:700;color:var(--mute);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.05em">Model</span>
+<div class="chips" id="models" role="group" aria-label="Sample models"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn pri" id="runBench" aria-label="Run benchmark (sample)">Run benchmark (sample)</button>
+<button class="btn" id="method" aria-pressed="false" aria-label="Show methodology">Show methodology</button>
+</div>
+<div class="bar" id="benchBarWrap" hidden><i id="benchBar"></i></div>
+<div class="two">
+<div class="box"><h4>Leaderboard (sample)</h4><div id="board"></div></div>
+<div class="box" id="methodBox" hidden><h4>Sample methodology</h4><p>Each sample model runs the same three sample tasks. Scores are sample numbers only. A real RecBench would publish the task set, scoring rules and repeatable runs.</p></div>
+</div>
+</div>
+</div>
+
+<div class="pane" id="p-agent" role="tabpanel" aria-labelledby="t-agent" hidden>
+<div class="panel" role="region" aria-label="Standalone agent demo, sample data">
+<div class="ptop"><h3>Standalone agent <span class="sample">SAMPLE DATA</span></h3></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn pri" id="loadRec" aria-label="Load sample records">Load sample records</button>
+<button class="btn" id="runAgent" aria-label="Run agent (sample)" disabled>Run agent (sample)</button>
+<button class="btn" id="exportF" aria-label="Export findings (sample)" disabled>Export findings (sample)</button>
+</div>
+<div class="bar" id="agentBarWrap" hidden><i id="agentBar"></i></div>
+<div style="overflow-x:auto;min-width:0;margin-top:12px">
+<table class="table" aria-label="Sample transactions" id="recs" hidden>
+<thead><tr><th>Record</th><th>Status</th></tr></thead>
+<tbody id="recBody"></tbody>
+</table>
+</div>
+<div id="explains"></div>
+<div class="okmsg" id="exportMsg" hidden>Findings exported (sample)</div>
+</div>
+</div>
+<p class="caption">Mock for illustration. Not End Close's product. Sample data only.</p>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<span class="kicker">5</span>
+<h2>A roadmap that fits your hiring</h2>
+<div class="tl">
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 1 to 3</span><h3>Pick one launch</h3><p>Scope RecBench or the standalone agent with you, agree on success criteria.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 4 to 6</span><h3>Build the first version</h3><p>Benchmark runner and results page, or the standalone agent flow.</p></div>
+<div class="card"><span class="dot" aria-hidden="true"></span><span class="when">Weeks 7 and on</span><h3>Polish and hand over</h3><p>Docs and quickstarts, regression checks, and a clean handover to the engineers you hire.</p></div>
+</div>
+<p class="foot">Timeline is an estimate. We would confirm scope after a 20 minute call.</p>
+</div></section>
+
+<section id="cta" style="padding-top:16px"><div class="wrap">
+<div class="cta">
+<span class="kicker" style="color:#86d3b5">6</span>
+<h2>Want to walk through it together?</h2>
+<p>I would love 20 minutes to show you how this would work next to your team, and to hear where we are wrong.</p>
+<a class="btn pri big" href="mailto:masood@dealindev.cc?subject=End%20Close%20proposal%3A%2020%20minute%20call&amp;body=Hi%20Masood%2C%0A%0AI%20watched%20your%20video%20and%20would%20like%20to%20talk.%20Here%20are%20a%20few%20times%20that%20work%3A%0A">Book 20 minutes with Masood</a>
+<p class="addr"><b>masood@dealindev.cc</b><br>Masood, Co-Founder, DealinDev LLC, dealindev.com</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Prepared by Masood, Co-Founder, DealinDev LLC, <a href="https://dealindev.com">dealindev.com</a></p>
+<p>Based on public pages and press about End Close, checked December 25, 2026.</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},1600)}
+var TASKS=["Match card settlements to bank deposits (sample)","Find duplicate payouts (sample)","Explain a fee difference (sample)"];
+var MODELS=["Sample model A","Sample model B","Sample model C"];
+var SCORES={
+ "Sample model A":[82,76,70],
+ "Sample model B":[74,88,79],
+ "Sample model C":[69,71,85]
+};
+var RECS=[
+ {id:"TX-101 (sample)",ok:true},{id:"TX-102 (sample)",ok:true},{id:"TX-103 (sample)",ok:false},
+ {id:"TX-104 (sample)",ok:true},{id:"TX-105 (sample)",ok:false},{id:"TX-106 (sample)",ok:false}
+];
+var EXPL=[
+ {id:"TX-103 (sample)",text:"Likely timing difference, settled next day (sample)",conf:"High confidence (sample)"},
+ {id:"TX-105 (sample)",text:"Possible duplicate payout, needs a second look (sample)",conf:"Medium confidence (sample)"},
+ {id:"TX-106 (sample)",text:"Fee difference, check the processor file (sample)",conf:"Medium confidence (sample)"}
+];
+var S,benchTimer,agentTimer;
+function resetS(){if(benchTimer){clearInterval(benchTimer);benchTimer=null}if(agentTimer){clearInterval(agentTimer);agentTimer=null}S={model:"Sample model A",ran:{},progress:0,method:false,loaded:false,agentStep:0,exported:false,running:false}}
+function overall(m){var a=SCORES[m];return Math.round((a[0]+a[1]+a[2])/3)}
+function renderBench(){
+ var scores=S.ran[S.model];
+ $("tasks").innerHTML=TASKS.map(function(t,i){return "<tr><td>"+t+"</td><td>"+(scores?scores[i]+" (sample)":"Not run (sample)")+"</td></tr>"}).join("");
+ $("models").innerHTML=MODELS.map(function(m){return '<button class="chip model" data-m="'+m+'" aria-pressed="'+(S.model===m)+'" aria-label="'+m+'">'+m+'</button>'}).join("");
+ $("models").querySelectorAll(".model").forEach(function(b){b.onclick=function(){S.model=b.dataset.m;renderBench()}});
+ $("method").setAttribute("aria-pressed",S.method);$("methodBox").hidden=!S.method;
+ var ranked=MODELS.filter(function(m){return S.ran[m]}).sort(function(a,b){return overall(b)-overall(a)});
+ $("board").innerHTML=ranked.length?ranked.map(function(m,i){return '<div class="leadrow"><span>'+(i+1)+". "+m+'</span><b>'+overall(m)+" (sample)</b></div>"}).join(""):"<p>Run a sample model to fill the leaderboard.</p>";
+ $("benchBarWrap").hidden=!S.running;
+ $("benchBar").style.width=S.progress+"%";
+}
+function renderAgent(){
+ $("runAgent").disabled=!S.loaded||S.agentStep>0&&S.agentStep<EXPL.length||S.running;
+ $("exportF").disabled=S.agentStep<EXPL.length;
+ $("recs").hidden=!S.loaded;
+ $("recBody").innerHTML=S.loaded?RECS.map(function(r){return '<tr class="'+(r.ok?"":"unmatched")+'"><td>'+r.id+"</td><td>"+(r.ok?"Matched (sample)":"Unmatched (sample)")+"</td></tr>"}).join(""):"";
+ $("explains").innerHTML=EXPL.slice(0,S.agentStep).map(function(e){return '<div class="explain"><b>'+e.id+'</b><div>'+e.text+'</div><span class="conf">'+e.conf+"</span></div>"}).join("");
+ $("exportMsg").hidden=!S.exported;
+ $("agentBarWrap").hidden=!S.running;
+ $("agentBar").style.width=Math.round(S.agentStep/EXPL.length*100)+"%";
+}
+$("runBench").onclick=function(){
+ if(S.running)return;
+ S.running=true;S.progress=0;renderBench();
+ benchTimer=setInterval(function(){
+  S.progress=Math.min(100,S.progress+20);
+  renderBench();
+  if(S.progress>=100){clearInterval(benchTimer);benchTimer=null;S.ran[S.model]=SCORES[S.model].slice();S.running=false;renderBench();toast("Benchmark complete (demo)")}
+ },180);
+};
+$("method").onclick=function(){S.method=!S.method;renderBench()};
+$("loadRec").onclick=function(){S.loaded=true;S.agentStep=0;S.exported=false;renderAgent();toast("Sample records loaded")};
+$("runAgent").onclick=function(){
+ if(!S.loaded||S.running)return;
+ S.running=true;S.agentStep=0;S.exported=false;renderAgent();
+ agentTimer=setInterval(function(){
+  S.agentStep++;
+  renderAgent();
+  if(S.agentStep>=EXPL.length){clearInterval(agentTimer);agentTimer=null;S.running=false;renderAgent();toast("Agent run complete (demo)")}
+ },420);
+};
+$("exportF").onclick=function(){S.exported=true;renderAgent();toast("Findings exported (sample)")};
+$("reset").onclick=function(){resetS();renderBench();renderAgent();selTab(0);toast("Demo reset")};
+var tabs=[$("t-bench"),$("t-agent")];
+function selTab(i){tabs.forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1;$(t.getAttribute("aria-controls")).hidden=i!==j})}
+tabs.forEach(function(t,i){t.onclick=function(){selTab(i)};t.onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=1-i;selTab(n);tabs[n].focus()}}});
+resetS();renderBench();renderAgent();
+})();
+</script>
+</body>
+</html>
