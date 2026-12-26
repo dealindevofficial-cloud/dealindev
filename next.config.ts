@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
       { source: "/p/facesign-b9d4", destination: "/proposals/facesign-b9d4.html" },
       { source: "/p/bob-m5k3", destination: "/proposals/bob-m5k3.html" },
       { source: "/p/toutix-y7f2", destination: "/proposals/toutix-y7f2.html" },
+      { source: "/p/duet-n4s6", destination: "/proposals/duet-n4s6.html" },
     ];
   },
   async headers() {
